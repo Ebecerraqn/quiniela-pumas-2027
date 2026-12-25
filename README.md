@@ -10,7 +10,6 @@
   <link rel="apple-touch-icon" href="https://a.espncdn.com/i/teamlogos/soccer/500/233.png" />
   <link rel="icon" type="image/png" href="https://a.espncdn.com/i/teamlogos/soccer/500/233.png" />
   <title>Quiniela Pumas UNAM — Clausura 2027</title>
-
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Chart.js CDN -->
@@ -694,6 +693,9 @@
             <div class="flex flex-wrap gap-2">
               <button id="btn-admin-export" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition">
                 📥 Exportar JSON
+              </button>
+              <button id="btn-admin-reset-preseason" type="button" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-xs transition">
+                🧹 Borrar Pretemporada
               </button>
               <button id="btn-admin-reset" type="button" class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold text-xs transition">
                 🔄 Reiniciar Resultados
@@ -2963,63 +2965,63 @@
         if (ok) showToast(e.target.checked ? 'Pretemporada bloqueada 🔒' : 'Pretemporada abierta 🔓');
       });
 
-      document.getElementById('admin-toggle-hide').addEventListener('change', async (e) => {
-        state.config.hideOpenPredictions = e.target.checked;
-        const ok = await saveConfigToCloud();
-        if (ok) showToast('Configuración Anti-Copia actualizada.');
-      });
+      document.getElementById('btn-admin-reset-preseason').addEventListener('click', () => {
+        showConfirmModal(
+          'Borrar Pretemporada de todos',
+          'Se borrarán las 17 selecciones de Pretemporada (✓ / = / ✕) de los 8 jugadores y se desbloqueará la captura. Los nombres y PINs se mantendrán intactos.',
+          async () => {
+            try {
+              state.preseasonPicks = {};
+              state.config.preseasonLocked = false;
+              state.config.preseasonForceOpen = false;
+              state.config.participants.forEach(p => { p.preds = EMPTY_PREDS(); });
+              renderAll();
 
-      document.getElementById('admin-toggle-bonus').addEventListener('change', async (e) => {
-        state.config.applyBonus = e.target.checked;
-        const ok = await saveConfigToCloud();
-        if (ok) showToast('Configuración de Bono +6 actualizada.');
-      });
-
-      document.getElementById('btn-save-admin-pin').addEventListener('click', async () => {
-        const newPin = document.getElementById('admin-pin-input').value.trim();
-        if (newPin.length < 4) { showToast('El PIN debe tener al menos 4 dígitos.', 'error'); return; }
-        state.config.adminPin = newPin;
-        const ok = await saveConfigToCloud();
-        if (ok) showToast('PIN de Administrador actualizado.');
-      });
-
-      document.getElementById('btn-copy-pins').addEventListener('click', () => {
-        let text = `🔐 *ACCESOS QUINIELA PUMAS CLAUSURA 2027*\n🌐 https://ebecerraqn.github.io/quiniela-pumas-2027/\n\n`;
-        state.config.participants.forEach(p => { text += `• *${p.name}*: PIN \`${p.pin}\`\n`; });
-        copyTextToClipboard(text, 'Accesos copiados para WhatsApp.');
-      });
-
-      document.getElementById('btn-admin-export').addEventListener('click', () => {
-        const backup = {
-          exportedAt: new Date().toISOString(),
-          config: state.config,
-          preseasonPicks: state.preseasonPicks,
-          matchesData: state.matchesData,
-          predictions: state.predictions,
-          conca: state.conca
-        };
-        const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `respaldo_quiniela_pumas_2027.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('Respaldo JSON descargado.');
+              if (db && cloudReady) {
+                await Promise.all([
+                  setDoc(getPreseasonDocRef(), {}),
+                  setDoc(getConfigDocRef(), state.config)
+                ]);
+                hideCloudErrorBanner();
+              }
+              showToast('Pretemporada de los 8 jugadores borrada.', 'info');
+            } catch (err) {
+              handleCloudWriteError(err, 'borrado de pretemporada');
+            }
+          }
+        );
       });
 
       document.getElementById('btn-admin-reset').addEventListener('click', () => {
         showConfirmModal(
           'Reiniciar resultados y pronósticos',
-          'Se borrarán los marcadores oficiales y pronósticos exactos de Liga MX. Los nombres, PINs y tu Pretemporada se mantendrán intactos.',
+          'Se borrarán todos los marcadores oficiales, cierres y pronósticos exactos de Liga MX y Concachampions. Los nombres, PINs y la Pretemporada se mantendrán intactos.',
           async () => {
-            state.matchesData = { realScores: {}, closedMatches: {} };
-            state.predictions = {};
-            await saveMatchesToCloud();
-            if (db && cloudReady) {
-              await setDoc(getPredictionsDocRef(), {});
+            try {
+              state.matchesData = { realScores: {}, closedMatches: {} };
+              state.predictions = {};
+              state.conca.realScores = {};
+              state.conca.closedMatches = {};
+              state.conca.predictions = {};
+              renderAll();
+
+              if (db && cloudReady) {
+                await Promise.all([
+                  setDoc(getMatchesDocRef(), state.matchesData),
+                  setDoc(getPredictionsDocRef(), {}),
+                  setDoc(getConcaDocRef(), {
+                    matches: state.conca.matches,
+                    realScores: {},
+                    closedMatches: {},
+                    predictions: {}
+                  })
+                ]);
+                hideCloudErrorBanner();
+              }
+              showToast('Resultados y pronósticos (Liga MX y Concachampions) reiniciados.', 'info');
+            } catch (err) {
+              handleCloudWriteError(err, 'reinicio de resultados');
             }
-            showToast('Resultados y pronósticos reiniciados.', 'info');
           }
         );
       });
