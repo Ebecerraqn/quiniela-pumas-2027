@@ -7,7 +7,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Quiniela Pumas" />
   <meta name="theme-color" content="#002B5C" />
+  <link rel="apple-touch-icon" href="https://a.espncdn.com/i/teamlogos/soccer/500/233.png" />
+  <link rel="icon" type="image/png" href="https://a.espncdn.com/i/teamlogos/soccer/500/233.png" />
   <title>Quiniela Pumas UNAM — Clausura 2027</title>
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Chart.js CDN -->
@@ -27,11 +30,10 @@
           colors: {
             pumas: {
               navy: '#002B5C',
-              dark: '#001B3B',
-              mid: '#0A3A73',
+              dark: '#001A38',
               gold: '#B58B3B',
-              goldLight: '#D6B065',
-              goldSoft: '#FAF6EE',
+              goldLight: '#D8B15B',
+              goldSoft: '#FBF6E6',
             }
           }
         }
@@ -75,7 +77,7 @@
   <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-  <!-- Custom Confirmation Modal -->
+  <!-- Custom Confirmation Modal (never uses alert/confirm) -->
   <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
     <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-200">
       <div class="flex items-center gap-3 mb-3">
@@ -92,13 +94,70 @@
     </div>
   </div>
 
+  <!-- Modal Agregar / Editar Partido Concachampions -->
+  <div id="conca-match-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
+      <div class="bg-gradient-to-r from-pumas-dark to-pumas-navy p-5 text-white flex items-center justify-between border-b-2 border-pumas-gold">
+        <div>
+          <h3 id="conca-modal-title" class="text-lg font-extrabold">Agregar Partido Concachampions</h3>
+          <p class="text-xs text-slate-300">Se guarda en la nube sin tocar código</p>
+        </div>
+        <button id="conca-modal-close" type="button" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition" aria-label="Cerrar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-3">
+        <input type="hidden" id="conca-edit-id" value="" />
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Ronda</label>
+          <input id="conca-inp-round" type="text" placeholder="Ej. Octavos · Ida" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-pumas-gold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Rival</label>
+          <input id="conca-inp-rival" type="text" placeholder="Ej. Toluca" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-pumas-gold" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Fecha</label>
+            <input id="conca-inp-date" type="text" placeholder="Ej. Mar 10 Mar" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-pumas-gold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Hora</label>
+            <input id="conca-inp-time" type="text" placeholder="Ej. 20:00 H" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-pumas-gold" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Condición Pumas</label>
+            <select id="conca-inp-cond" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-pumas-gold">
+              <option value="Local">Local</option>
+              <option value="Visita">Visita</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Estadio</label>
+            <input id="conca-inp-stadium" type="text" placeholder="Ej. E.O.U." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-pumas-gold" />
+          </div>
+        </div>
+        <div>
+          <label for="conca-inp-kickoff" class="block text-xs font-bold uppercase text-slate-500 mb-1">Cierre automático (opcional)</label>
+          <input id="conca-inp-kickoff" type="datetime-local" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-pumas-gold" />
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button id="conca-modal-cancel" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Cancelar</button>
+          <button id="conca-modal-save" type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-pumas-navy hover:bg-pumas-dark text-white transition">💾 Guardar Partido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Session / Login Modal -->
   <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
     <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
       <div class="bg-gradient-to-r from-pumas-dark to-pumas-navy p-5 text-white flex items-center justify-between border-b-2 border-pumas-gold">
         <div>
           <h3 class="text-lg font-extrabold">Cambiar de Sesión</h3>
-          <p class="text-xs text-slate-300">Identifícate para cargar tu quiniela o administrar</p>
+          <p class="text-xs text-slate-300">Identifícate para cargar tus pronósticos o administrar</p>
         </div>
         <button id="auth-modal-close" type="button" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition" aria-label="Cerrar">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -124,8 +183,7 @@
         <div id="role-panel-player" class="role-panel hidden space-y-3">
           <div>
             <label for="login-player-select" class="block text-xs font-bold uppercase text-slate-500 mb-1">Selecciona tu nombre</label>
-            <select id="login-player-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-pumas-gold">
-            </select>
+            <select id="login-player-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-pumas-gold"></select>
           </div>
           <div>
             <label for="login-player-pin" class="block text-xs font-bold uppercase text-slate-500 mb-1">Tu PIN de 4 dígitos</label>
@@ -162,22 +220,18 @@
         <!-- Row 1: Brand + Connection + Session -->
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
-            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white border-2 border-pumas-gold flex items-center justify-center shrink-0 shadow-md overflow-hidden p-1">
-              <img
-                id="pumas-header-logo"
-                src="https://upload.wikimedia.org/wikipedia/en/b/b5/Pumas_unam.png"
-                alt="Escudo Pumas UNAM"
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/10 border border-pumas-gold/60 flex items-center justify-center shrink-0 overflow-hidden p-1 shadow-inner">
+              <img src="https://a.espncdn.com/i/teamlogos/soccer/500/233.png" alt="Escudo Pumas UNAM"
                 class="w-full h-full object-contain"
-                onerror="if(!this.dataset.fb1){this.dataset.fb1='1';this.src='https://a.espncdn.com/i/teamlogos/soccer/500/233.png';}else{this.classList.add('hidden');document.getElementById('pumas-svg-fallback').classList.remove('hidden');}"
-              />
-              <svg id="pumas-svg-fallback" class="hidden w-9 h-9 text-pumas-navy" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Pumas_logo.svg';}else{this.style.display='none';this.nextElementSibling.style.display='block';}" />
+              <svg style="display:none" class="w-6 h-6 text-pumas-goldLight" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
                 <path d="M12 10c-3 0-6 3-6 7 0 6 4 12 6 16 2 5 1 11 5 16 4 5 10 7 15 7s11-2 15-7c4-5 3-11 5-16 2-4 6-10 6-16 0-4-3-7-6-7-4 0-7 3-10 5-3-1-6-2-10-2s-7 1-10 2c-3-2-6-5-10-5zm9 17a4 4 0 110 8 4 4 0 010-8zm22 0a4 4 0 110 8 4 4 0 010-8zm-11 10c4 0 7 2 7 5 0 2-2 4-4 4h-6c-2 0-4-2-4-4 0-3 3-5 7-5z"/>
               </svg>
             </div>
             <div class="min-w-0">
               <div class="flex items-center gap-2">
                 <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white truncate">Quiniela Pumas</h1>
-                <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-pumas-gold/25 text-pumas-goldLight border border-pumas-gold/50">
+                <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-pumas-gold/20 text-pumas-goldLight border border-pumas-gold/40">
                   Clausura 2027
                 </span>
               </div>
@@ -188,16 +242,16 @@
             </div>
           </div>
 
-          <button id="btn-open-auth" type="button" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-pumas-gold/20 hover:bg-pumas-gold/35 border border-pumas-gold/70 transition text-left shrink-0 shadow-sm">
+          <button id="btn-open-auth" type="button" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-pumas-gold/50 transition text-left shrink-0">
             <span id="session-icon" class="text-base">👀</span>
             <div class="leading-tight">
               <span id="session-label" class="block text-xs font-extrabold text-white">Visitante</span>
-              <span class="block text-[10px] text-pumas-goldLight font-bold">Entrar / Cambiar ▾</span>
+              <span class="block text-[10px] text-pumas-goldLight font-semibold">Entrar / Cambiar ▾</span>
             </div>
           </button>
         </div>
 
-        <!-- Row 2: 6 Navigation Tabs -->
+        <!-- Row 2: Navigation Tabs -->
         <nav class="flex items-center gap-1.5 bg-white/10 p-1 rounded-xl overflow-x-auto custom-scroll" aria-label="Secciones">
           <button type="button" data-tab="dashboard" class="tab-btn flex-1 sm:flex-none px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap">
             🏆 Tabla General
@@ -214,7 +268,7 @@
           <button type="button" data-tab="matriz" class="tab-btn flex-1 sm:flex-none px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap">
             📊 Matriz
           </button>
-          <button type="button" data-tab="admin" class="tab-btn flex-1 sm:flex-none px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap">
+          <button type="button" data-tab="admin" class="tab-btn hidden flex-1 sm:flex-none px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap">
             🛡️ Admin
           </button>
         </nav>
@@ -222,44 +276,56 @@
     </div>
   </header>
 
+  <!-- Cloud Error Banner -->
+  <div id="cloud-error-banner" class="hidden bg-red-50 border-b border-red-200 px-4 py-2.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 text-xs text-red-800">
+      <div class="flex items-center gap-2">
+        <span class="font-black">⚠️ Aviso de nube:</span>
+        <span id="cloud-error-text">No se pudo conectar con Firebase.</span>
+      </div>
+      <button id="btn-close-cloud-error" type="button" class="px-2 py-1 rounded-lg bg-red-100 hover:bg-red-200 font-bold text-red-900 shrink-0">Cerrar</button>
+    </div>
+  </div>
+
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5">
 
-    <!-- Banner de Diagnóstico de Nube -->
-    <div id="cloud-error-banner" class="hidden mb-5 bg-red-50 border-2 border-red-300 text-red-900 rounded-2xl p-4 shadow-sm">
-      <div class="flex items-start justify-between gap-3">
-        <div class="space-y-1">
-          <p class="text-sm font-extrabold text-red-800">⚠️ Los cambios NO se están guardando en la nube</p>
-          <p id="cloud-error-detail" class="text-xs text-red-700 font-medium leading-relaxed"></p>
-        </div>
-        <button id="btn-close-cloud-error" type="button" class="text-red-600 hover:text-red-800 font-bold text-xs px-2.5 py-1 rounded-lg bg-red-100 shrink-0">Cerrar</button>
-      </div>
-    </div>
-
-    <!-- ==================== TAB 1: DASHBOARD / TABLA GENERAL ==================== -->
+    <!-- ==================== TAB 1: TABLA GENERAL ==================== -->
     <section id="tab-dashboard" class="tab-panel space-y-5">
+      <!-- Tournament Filter -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex bg-white p-1 rounded-xl shadow-sm border border-slate-200 gap-1">
+          <button type="button" data-filter="liga" class="dash-filter-btn px-3.5 py-2 rounded-lg text-xs font-extrabold transition">🇲🇽 Liga MX</button>
+          <button type="button" data-filter="conca" class="dash-filter-btn px-3.5 py-2 rounded-lg text-xs font-extrabold transition">🌎 Concachampions</button>
+          <button type="button" data-filter="combinada" class="dash-filter-btn px-3.5 py-2 rounded-lg text-xs font-extrabold transition">🏆 Combinada</button>
+        </div>
+        <button id="btn-copy-whatsapp" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition shadow-sm active:scale-95">
+          <span>📋 Copiar para WhatsApp</span>
+        </button>
+      </div>
+
       <!-- KPI Cards -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Jornadas Jugadas</p>
+          <p id="kpi-played-label" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Jornadas Jugadas</p>
           <div class="mt-1.5 flex items-baseline gap-1.5">
             <span id="kpi-played" class="text-2xl sm:text-3xl font-black text-pumas-navy">0</span>
-            <span class="text-xs font-bold text-slate-400">/ 17</span>
+            <span id="kpi-played-total" class="text-xs font-bold text-slate-400">/ 17</span>
           </div>
           <p id="kpi-pumas-record" class="mt-1.5 text-xs font-medium text-slate-600">0V · 0E · 0D</p>
         </div>
 
         <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Pts Reales Pumas</p>
+          <p id="kpi-pumas-pts-label" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Pts Reales Pumas</p>
           <div class="mt-1.5 flex items-baseline gap-1.5">
             <span id="kpi-pumas-pts" class="text-2xl sm:text-3xl font-black text-pumas-gold">0</span>
             <span class="text-xs font-bold text-slate-400">pts</span>
           </div>
-          <p id="kpi-bonus-summary" class="mt-1.5 text-xs font-medium text-emerald-700 truncate">Bono +6: Pendiente</p>
+          <p id="kpi-bonus-summary" class="mt-1.5 text-xs font-medium text-emerald-700 truncate">Bono +6: Sin iniciar</p>
         </div>
 
         <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Líder Actual</p>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Líder Quiniela</p>
           <div class="mt-1.5">
             <span id="kpi-leader-name" class="text-xl sm:text-2xl font-black text-slate-900 block truncate">—</span>
           </div>
@@ -277,55 +343,31 @@
 
       <!-- Leaderboard Card -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col gap-3">
-          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-            <div>
-              <h2 id="leaderboard-title" class="text-lg font-extrabold text-pumas-navy">Tabla General — Clausura 2027</h2>
-              <p id="leaderboard-subtitle" class="text-xs text-slate-500 mt-0.5">
-                Exacto = 3 pts (exclusivos) · Solo Resultado = 1 pt · Bono +6 pts al más cercano a puntos reales de Pumas
-              </p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2.5">
-              <label id="dashboard-bonus-wrap" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-pumas-goldSoft border border-pumas-gold/40 cursor-pointer select-none">
-                <input type="checkbox" id="dashboard-toggle-bonus" class="w-4 h-4 accent-pumas-navy rounded cursor-pointer" />
-                <span class="text-xs font-bold text-pumas-navy">Mostrar Bono +6</span>
-              </label>
-              <button id="btn-copy-whatsapp" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition shadow-sm active:scale-95">
-                <span>📋 Copiar WhatsApp</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Selector de Competencia -->
-          <div class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-xl self-start">
-            <button type="button" data-filter="liga" class="dash-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">
-              🇲🇽 Liga MX
-            </button>
-            <button type="button" data-filter="conca" class="dash-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">
-              🌎 Concachampions
-            </button>
-            <button type="button" data-filter="combinada" class="dash-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">
-              🏆 Combinada
-            </button>
-          </div>
+        <div class="p-4 sm:p-5 border-b border-slate-200">
+          <h2 id="leaderboard-title" class="text-lg font-extrabold text-pumas-navy">Tabla General — Liga MX Clausura 2027</h2>
+          <p id="leaderboard-subtitle" class="text-xs text-slate-500 mt-0.5">
+            Exacto = 3 pts (exclusivos) · Solo Resultado = 1 pt · Bono +6 pts al más cercano a puntos reales de Pumas
+          </p>
         </div>
 
         <div class="overflow-x-auto custom-scroll">
           <table class="w-full text-left border-collapse">
-            <thead id="leaderboard-head"></thead>
+            <thead>
+              <tr id="leaderboard-head-row" class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200"></tr>
+            </thead>
             <tbody id="leaderboard-body" class="divide-y divide-slate-100 text-sm"></tbody>
           </table>
         </div>
       </div>
 
       <!-- Evolution Chart Card -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5">
+      <div id="evolution-chart-card" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-4">
           <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-pumas-navy">Evolución de Puntos por Jornada (Liga MX)</h2>
+            <h2 class="text-base sm:text-lg font-extrabold text-pumas-navy">Evolución Acumulada por Jornada (Liga MX)</h2>
             <p class="text-xs text-slate-500">Puntos acumulados de partidos (J1–J17)</p>
           </div>
-          <span class="text-[11px] text-slate-400">Toca un nombre en la leyenda para filtrar</span>
+          <span class="text-[11px] text-slate-400">Toca un nombre para filtrar</span>
         </div>
         <div class="relative w-full h-64 sm:h-80">
           <canvas id="evolution-chart"></canvas>
@@ -335,66 +377,64 @@
 
     <!-- ==================== TAB 2: PRETEMPORADA ==================== -->
     <section id="tab-pretemporada" class="tab-panel hidden space-y-5">
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-pumas-navy">Pretemporada — Predicciones de Temporada (17 Jornadas)</h2>
-            <p class="text-xs text-slate-500">Elige Gana Pumas (✓ = 3 pts), Empate (= = 1 pt) o Pierde (✕ = 0 pts) directo aquí, sin subir fotos.</p>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-lg font-extrabold text-pumas-navy">Predicciones de Pretemporada (J1–J17)</h2>
+              <span id="preseason-lock-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">🔓 Abierta</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Elige si Pumas Gana (3 pts), Empata (1 pt) o Pierde (0 pts) en cada jornada. Se guarda automáticamente al tocar cada botón.</p>
           </div>
-          <div class="flex items-center gap-2 self-start sm:self-auto">
-            <span id="preseason-lock-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">
-              🔓 Abierta para captura
-            </span>
-            <button id="btn-preseason-admin-lock" type="button" class="hidden px-3 py-1 rounded-xl bg-pumas-navy hover:bg-pumas-dark text-white text-xs font-bold transition">
+
+          <div id="preseason-admin-controls" class="hidden flex flex-wrap items-center gap-2">
+            <select id="preseason-admin-player" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900"></select>
+            <button id="btn-preseason-toggle-lock" type="button" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold text-xs transition">
               🔒 Bloquear Pretemporada
             </button>
           </div>
         </div>
-        <div id="preseason-players-status" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2"></div>
-      </div>
 
-      <!-- Active Editor Header -->
-      <div class="bg-gradient-to-r from-pumas-dark via-pumas-navy to-pumas-mid text-white rounded-2xl p-4 sm:p-5 shadow-md border border-pumas-gold/40 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-pumas-goldLight">Editando / Visualizando</span>
-          <div class="flex items-center gap-3 mt-1 flex-wrap">
-            <h3 id="preseason-target-name" class="text-xl font-black">Inicia sesión para llenar tu quiniela</h3>
-            <select id="preseason-admin-player-select" class="hidden px-3 py-1.5 rounded-xl bg-white text-pumas-navy text-xs font-extrabold focus:outline-none"></select>
+        <!-- Guest Prompt -->
+        <div id="preseason-guest-box" class="hidden bg-pumas-goldSoft border border-pumas-gold/50 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">📋</span>
+            <div>
+              <p class="text-sm font-extrabold text-pumas-navy">Inicia sesión para llenar tu Pretemporada</p>
+              <p class="text-xs text-slate-600">Elige tu nombre e ingresa tu PIN de 4 dígitos para capturar tus 17 resultados.</p>
+            </div>
           </div>
+          <button id="btn-preseason-login" type="button" class="px-4 py-2 rounded-xl bg-pumas-navy hover:bg-pumas-dark text-white font-bold text-xs shrink-0 transition">
+            Iniciar Sesión
+          </button>
         </div>
 
-        <div class="flex items-center gap-4">
-          <div class="bg-white/10 rounded-xl px-4 py-2 text-center border border-white/15">
-            <span class="block text-[10px] font-bold uppercase text-slate-300">Progreso</span>
-            <span id="preseason-progress-txt" class="text-lg font-black text-white">0 / 17</span>
-          </div>
-          <div class="bg-pumas-gold/20 rounded-xl px-4 py-2 text-center border border-pumas-gold/50">
-            <span class="block text-[10px] font-bold uppercase text-pumas-goldLight">Pts Pumas</span>
-            <span id="preseason-pts-txt" class="text-lg font-black text-pumas-goldLight">0 pts</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Guest Callout -->
-      <div id="preseason-guest-callout" class="hidden bg-pumas-goldSoft border border-pumas-gold/50 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <span class="text-2xl">🔐</span>
+        <!-- Active Player Summary -->
+        <div id="preseason-summary-bar" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <p class="text-sm font-extrabold text-pumas-navy">Inicia sesión con tu PIN para llenar tu Quiniela Inicial</p>
-            <p class="text-xs text-slate-600">Tus 17 pronósticos se guardan automáticamente en la nube al seleccionarlos.</p>
+            <p class="text-xs font-bold uppercase text-slate-500">Capturando para</p>
+            <p id="preseason-player-name" class="text-base font-black text-pumas-navy">—</p>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="text-center">
+              <span class="block text-[10px] font-bold uppercase text-slate-500">Progreso</span>
+              <span id="preseason-progress" class="text-base font-black text-slate-900">0 / 17</span>
+            </div>
+            <div class="text-center bg-pumas-navy text-white px-3.5 py-1.5 rounded-xl">
+              <span class="block text-[10px] font-bold uppercase text-pumas-goldLight">Pts Pumas</span>
+              <span id="preseason-pts" class="text-base font-black">0</span>
+            </div>
           </div>
         </div>
-        <button id="btn-preseason-login" type="button" class="px-4 py-2.5 rounded-xl bg-pumas-navy hover:bg-pumas-dark text-white font-bold text-xs shrink-0 transition">
-          Iniciar Sesión
-        </button>
-      </div>
 
-      <!-- 17 Matches Grid -->
-      <div id="preseason-matches-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        <!-- 17 Match Cards -->
+        <div id="preseason-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
     </section>
 
-    <!-- ==================== TAB 3: JORNADAS (LIGA MX) ==================== -->
+    <!-- ==================== TAB 3: JORNADAS LIGA MX ==================== -->
     <section id="tab-jornadas" class="tab-panel hidden space-y-5">
+      <!-- Horizontal Match Selector -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-3.5 sm:p-4">
         <div class="flex items-center justify-between mb-2.5">
           <h2 class="text-xs font-extrabold text-pumas-navy uppercase tracking-wider">Jornadas Clausura 2027</h2>
@@ -408,7 +448,7 @@
       </div>
 
       <!-- Match Header Card -->
-      <div class="bg-gradient-to-br from-pumas-dark via-pumas-navy to-pumas-mid text-white rounded-2xl shadow-lg p-5 border border-pumas-gold/40">
+      <div class="bg-gradient-to-br from-pumas-dark via-pumas-navy to-[#003A7A] text-white rounded-2xl shadow-lg p-5 border border-pumas-gold/40">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
             <div class="flex items-center gap-2 flex-wrap">
@@ -421,7 +461,7 @@
           </div>
 
           <div class="bg-white/10 rounded-2xl p-3.5 border border-white/15 flex flex-col items-center gap-2 min-w-[230px]">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-pumas-goldLight">Marcador Oficial (Pumas - Rival)</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-pumas-goldLight">Marcador Oficial</span>
             <div class="flex items-center gap-3 text-2xl font-black">
               <span id="official-pumas-txt">—</span>
               <span class="text-white/50 text-lg">-</span>
@@ -457,89 +497,59 @@
         </button>
       </div>
 
+      <!-- Indicador de quién falta -->
+      <div id="jornadas-missing-bar" class="hidden rounded-2xl px-4 py-3 border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"></div>
+
       <!-- 8 Participants Cards -->
       <div id="participants-match-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
     <!-- ==================== TAB 4: CONCACHAMPIONS 2027 ==================== -->
     <section id="tab-concachampions" class="tab-panel hidden space-y-5">
-      <!-- Encabezado Concachampions (sin bono de ronda) -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5">
-        <h2 class="text-base sm:text-lg font-extrabold text-pumas-navy">🌎 Copa de Campeones Concacaf 2027</h2>
-        <p class="text-xs text-slate-500 mt-0.5">Misma puntuación que Liga MX: <strong>3 pts</strong> marcador exacto (exclusivos) · <strong>1 pt</strong> resultado en 90' (Gana, Empata o Pierde).</p>
+      <!-- Admin Toolbar Concachampions -->
+      <div id="conca-admin-toolbar" class="hidden bg-white rounded-2xl shadow-sm border border-pumas-gold/50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h3 class="text-sm font-extrabold text-pumas-navy">🛡️ Gestión de Partidos Concachampions</h3>
+          <p class="text-xs text-slate-500">Agrega nuevas rondas conforme avance Pumas sin volver a tocar GitHub.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-conca-add-octavos" type="button" class="px-3.5 py-2 rounded-xl bg-pumas-gold hover:bg-pumas-goldLight text-pumas-dark font-extrabold text-xs transition">
+            ⚡ + Octavos (Ida y Vuelta)
+          </button>
+          <button id="btn-conca-add-manual" type="button" class="px-3.5 py-2 rounded-xl bg-pumas-navy hover:bg-pumas-dark text-white font-bold text-xs transition">
+            + Agregar Partido Manual
+          </button>
+        </div>
       </div>
 
-      <!-- Selector de Partidos Concachampions + Controles Admin (sin tocar GitHub) -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-3.5 sm:p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-xs font-extrabold text-pumas-navy uppercase tracking-wider">Partidos Concachampions 2027</h3>
-            <p class="text-[11px] text-slate-400">Si Pumas avanza, el Admin puede agregar nuevas rondas aquí directo en la nube.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="btn-conca-quick-octavos" type="button" class="hidden px-3 py-1.5 rounded-xl bg-pumas-gold hover:bg-pumas-goldLight text-pumas-dark font-extrabold text-xs transition shadow-sm">
-              ⚡ + Octavos (Ida y Vuelta)
-            </button>
-            <button id="btn-conca-toggle-add" type="button" class="hidden px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition shadow-sm">
-              + Agregar Partido Manual
-            </button>
-          </div>
+      <!-- Selector horizontal Concachampions -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-3.5 sm:p-4">
+        <div class="flex items-center justify-between mb-2.5">
+          <h2 class="text-xs font-extrabold text-pumas-navy uppercase tracking-wider">🌎 Copa de Campeones Concacaf 2027</h2>
+          <span class="text-[11px] font-semibold text-slate-500">3 pts Exacto · 1 pt Resultado (90')</span>
         </div>
-
-        <!-- Formulario Admin para agregar o editar un partido en la nube -->
-        <div id="conca-form-box" class="hidden bg-slate-50 border border-pumas-navy/20 rounded-xl p-3.5 space-y-3">
-          <div class="flex items-center justify-between">
-            <h4 id="conca-form-title" class="text-xs font-extrabold text-pumas-navy uppercase">Nuevo Partido de Concachampions</h4>
-            <button id="btn-conca-cancel-form" type="button" class="text-xs font-bold text-slate-500 hover:text-slate-800">Cancelar</button>
-          </div>
-          <input type="hidden" id="conca-edit-id" value="" />
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
-            <input id="conca-new-round" type="text" placeholder="Ronda (ej. Octavos · Ida)" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold bg-white" />
-            <input id="conca-new-rival" type="text" placeholder="Rival (ej. Toluca)" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold bg-white" />
-            <input id="conca-new-date" type="text" placeholder="Fecha (ej. Mar 11 Mar)" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold bg-white" />
-            <input id="conca-new-time" type="text" placeholder="Hora (ej. 20:00 H)" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold bg-white" />
-            <input id="conca-new-stadium" type="text" placeholder="Estadio (ej. E.O.U.)" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold bg-white" />
-            <select id="conca-new-cond" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-bold bg-white">
-              <option value="Local">Local</option>
-              <option value="Visita">Visita</option>
-            </select>
-          </div>
-          <div class="flex justify-end">
-            <button id="btn-conca-save-form" type="button" class="px-4 py-2 rounded-lg bg-pumas-navy hover:bg-pumas-dark text-white font-extrabold text-xs transition shadow-sm">
-              💾 Guardar Partido en la Nube
-            </button>
-          </div>
-        </div>
-
-        <div id="conca-match-selector" class="flex gap-2 overflow-x-auto pb-1.5 custom-scroll"></div>
+        <div id="conca-match-selector" class="flex gap-2 overflow-x-auto pb-2 custom-scroll"></div>
       </div>
 
-      <!-- Encabezado del Partido Concachampions Seleccionado -->
-      <div class="bg-gradient-to-br from-[#021C38] via-pumas-navy to-[#0B4F4A] text-white rounded-2xl shadow-lg p-5 border border-pumas-gold/50">
+      <!-- Cabecera del partido Concachampions -->
+      <div class="bg-gradient-to-br from-[#001A38] via-[#002B5C] to-[#0B4F6C] text-white rounded-2xl shadow-lg p-5 border border-pumas-gold/40">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
             <div class="flex items-center gap-2 flex-wrap">
               <span id="conca-badge-round" class="px-2.5 py-0.5 rounded-lg bg-pumas-gold text-pumas-dark font-black text-xs">1ra Ronda · Ida</span>
               <span id="conca-badge-cond" class="px-2.5 py-0.5 rounded-lg bg-white/15 text-white font-semibold text-xs">VISITA</span>
-              <span id="conca-status-pill" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/20 text-blue-200 border border-blue-400/40">Abierto</span>
+              <span id="conca-status-pill" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/20 text-blue-200 border border-blue-400/40">Abierta</span>
             </div>
             <h3 id="conca-match-title" class="text-xl sm:text-2xl font-black mt-2 tracking-tight">Portmore United vs Pumas UNAM</h3>
-            <p id="conca-match-meta" class="text-xs sm:text-sm text-pumas-goldLight mt-0.5">Jue 18 Feb · 17:00 H · Estadio Sabina Park</p>
-
-            <!-- Botones Admin para editar o borrar este partido sin tocar código -->
-            <div id="conca-match-meta-admin" class="hidden flex items-center gap-2 mt-3">
-              <button id="btn-conca-edit-current" type="button" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold transition">
-                ✏️ Editar datos
-              </button>
-              <button id="btn-conca-delete-current" type="button" class="px-3 py-1 rounded-lg bg-red-500/30 hover:bg-red-500/50 text-red-100 text-[11px] font-bold transition">
-                🗑️ Eliminar partido
-              </button>
+            <p id="conca-match-meta" class="text-xs sm:text-sm text-pumas-goldLight mt-0.5">Jue 18 Feb · 17:00 H · Sabina Park</p>
+            <div id="conca-match-edit-btns" class="hidden flex items-center gap-2 mt-3">
+              <button id="btn-conca-edit-match" type="button" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold transition">✏️ Editar datos</button>
+              <button id="btn-conca-delete-match" type="button" class="px-2.5 py-1 rounded-lg bg-red-500/30 hover:bg-red-500/50 text-red-100 text-[11px] font-bold transition">🗑️ Eliminar partido</button>
             </div>
           </div>
 
-          <!-- Marcador Oficial / Controles Admin -->
           <div class="bg-white/10 rounded-2xl p-3.5 border border-white/15 flex flex-col items-center gap-2 min-w-[230px]">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-pumas-goldLight">Marcador 90' (Pumas - Rival)</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-pumas-goldLight">Marcador Oficial (90')</span>
             <div class="flex items-center gap-3 text-2xl font-black">
               <span id="conca-official-pumas">—</span>
               <span class="text-white/50 text-lg">-</span>
@@ -561,7 +571,7 @@
         </div>
       </div>
 
-      <!-- Aviso para Visitantes -->
+      <!-- Aviso Visitante Concachampions -->
       <div id="conca-guest-banner" class="hidden bg-pumas-goldSoft border border-pumas-gold/50 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <span class="text-2xl">🔐</span>
@@ -575,17 +585,20 @@
         </button>
       </div>
 
-      <!-- Tarjetas de los 8 Participantes -->
+      <!-- Indicador de quién falta Concachampions -->
+      <div id="conca-missing-bar" class="hidden rounded-2xl px-4 py-3 border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"></div>
+
+      <!-- Tarjetas de los 8 Participantes Concachampions -->
       <div id="conca-participants-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- ==================== TAB 5: MATRIZ DE TEMPORADA ==================== -->
-    <section id="tab-matriz" class="tab-panel hidden space-y-4">
+    <!-- ==================== TAB 5: MATRIZ UNIFICADA ==================== -->
+    <section id="tab-matriz" class="tab-panel hidden space-y-5">
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
         <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h2 class="text-lg font-extrabold text-pumas-navy">Matriz Completa — Clausura 2027 y Concachampions</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Liga MX (J1–J17) + Concachampions: resultado (✓ Victoria, = Empate, ✕ Derrota), marcadores revelados y puntos por partido.</p>
+            <h2 class="text-lg font-extrabold text-pumas-navy">Matriz Completa — Clausura 2027 + Concachampions</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Predicción base (✓ Victoria, = Empate, ✕ Derrota), marcadores y puntos por partido.</p>
           </div>
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
             <span class="px-2 py-1 rounded-lg bg-emerald-100 text-emerald-800">✓ Victoria (3)</span>
@@ -606,40 +619,42 @@
 
     <!-- ==================== TAB 6: PANEL ADMIN ==================== -->
     <section id="tab-admin" class="tab-panel hidden space-y-6">
+      <!-- Locked State -->
       <div id="admin-locked-view" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 text-center max-w-md mx-auto my-8">
         <div class="w-14 h-14 rounded-2xl bg-pumas-navy/10 text-pumas-navy flex items-center justify-center mx-auto mb-4 text-3xl">🛡️</div>
         <h2 class="text-xl font-extrabold text-pumas-navy">Panel de Administrador</h2>
-        <p class="text-sm text-slate-600 mt-1 mb-5">Ingresa con el PIN de Administrador (inicial: <strong>2027</strong>) para gestionar el torneo.</p>
+        <p class="text-sm text-slate-600 mt-1 mb-5">Ingresa con el PIN de Administrador para gestionar jornadas, marcadores oficiales, nombres y PINs.</p>
         <button id="btn-open-admin-login" type="button" class="w-full py-3 rounded-xl bg-pumas-navy hover:bg-pumas-dark text-white font-extrabold text-sm transition shadow-sm">
           Ingresar como Administrador
         </button>
       </div>
 
+      <!-- Unlocked Admin Content -->
       <div id="admin-unlocked-view" class="hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <!-- Rules & Security -->
+          <!-- Reglas y Seguridad -->
           <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
             <h3 class="text-base font-extrabold text-pumas-navy">Reglas y Seguridad</h3>
 
             <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
               <div>
-                <span class="block text-xs font-bold text-slate-900">Bloquear Quiniela Inicial</span>
-                <span class="block text-[11px] text-slate-500">Impide editar los 17 pronósticos base</span>
+                <span class="block text-xs font-bold text-slate-900">Bloquear Pretemporada</span>
+                <span class="block text-[11px] text-slate-500">Impide editar las 17 predicciones base</span>
               </div>
-              <input type="checkbox" id="admin-toggle-lock-preseason" class="w-5 h-5 accent-pumas-navy rounded cursor-pointer" />
+              <input type="checkbox" id="admin-toggle-preseason" class="w-5 h-5 accent-pumas-navy rounded cursor-pointer" />
             </label>
 
             <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
               <div>
-                <span class="block text-xs font-bold text-slate-900">Sistema Anti-Copia</span>
-                <span class="block text-[11px] text-slate-500">Oculta marcadores en partidos abiertos</span>
+                <span class="block text-xs font-bold text-slate-900">Ocultar pronósticos (Anti-Copia)</span>
+                <span class="block text-[11px] text-slate-500">Muestra "? - ?" en partidos abiertos</span>
               </div>
               <input type="checkbox" id="admin-toggle-hide" class="w-5 h-5 accent-pumas-navy rounded cursor-pointer" />
             </label>
 
             <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
               <div>
-                <span class="block text-xs font-bold text-slate-900">Aplicar Bono +6 pts</span>
+                <span class="block text-xs font-bold text-slate-900">Aplicar Bono +6 pts (Liga MX)</span>
                 <span class="block text-[11px] text-slate-500">Suma +6 al más cercano a pts de Pumas</span>
               </div>
               <input type="checkbox" id="admin-toggle-bonus" class="w-5 h-5 accent-pumas-navy rounded cursor-pointer" />
@@ -654,38 +669,34 @@
             </div>
           </div>
 
-          <!-- Participants & PINs -->
+          <!-- Participantes y PINs -->
           <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <h3 class="text-base font-extrabold text-pumas-navy">Participantes y PINs de Acceso</h3>
-                <p class="text-xs text-slate-500">Edita nombres o PINs de 4 dígitos. Los cambios se sincronizan al instante.</p>
+                <p class="text-xs text-slate-500">Edita nombres o cambia los PINs de 4 dígitos en tiempo real.</p>
               </div>
               <button id="btn-copy-pins" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition shrink-0">
-                📋 Copiar accesos para WhatsApp
+                📋 Copiar accesos
               </button>
             </div>
-
             <div id="admin-participants-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
           </div>
         </div>
 
-        <!-- Match Control & Tools -->
+        <!-- Control de Jornadas Liga MX -->
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-          <div class="p-5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 class="text-base font-extrabold text-pumas-navy">Control de Jornadas y Marcadores Oficiales (Liga MX)</h3>
-              <p class="text-xs text-slate-500">Abre/cierra jornadas individuales y captura el marcador final (Pumas - Rival).</p>
+              <h3 class="text-base font-extrabold text-pumas-navy">Control de Jornadas y Marcadores Oficiales</h3>
+              <p class="text-xs text-slate-500">Abre/cierra jornadas manualmente o captura el marcador final (0–20).</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button id="btn-admin-demo" type="button" class="px-3.5 py-2 rounded-xl bg-pumas-gold hover:bg-pumas-goldLight text-pumas-dark font-extrabold text-xs transition">
-                ⚡ Cargar Prueba (J1–J3)
-              </button>
-              <button id="btn-admin-export" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs transition">
-                💾 Exportar JSON
+              <button id="btn-admin-export" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition">
+                📥 Exportar JSON
               </button>
               <button id="btn-admin-reset" type="button" class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold text-xs transition">
-                🔄 Reiniciar Torneo
+                🔄 Reiniciar Resultados
               </button>
             </div>
           </div>
@@ -711,8 +722,8 @@
   <!-- Footer -->
   <footer class="bg-white border-t border-slate-200 py-4 mt-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <p class="font-bold text-pumas-navy">Quiniela Pumas UNAM · Clausura 2027 & Concachampions</p>
-      <p>Club Universidad Nacional · Sincronización en tiempo real</p>
+      <p class="font-bold text-pumas-navy">Quiniela Pumas UNAM · Clausura 2027 + Concachampions</p>
+      <p>Sincronización colaborativa en tiempo real</p>
     </div>
   </footer>
 
@@ -720,7 +731,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { initializeFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { initializeFirestore, doc, setDoc, onSnapshot, deleteField } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // ==========================================
     // 0. CONFIGURACIÓN DE TU NUBE (FIREBASE)
@@ -739,25 +750,26 @@
     // 1. CALENDARIO OFICIAL CLAUSURA 2027 & CONCACHAMPIONS
     // ==========================================
     const MATCHES = [
-      { id: 1,  jornada: 'J1',  date: 'Sáb 9 Ene',  time: '17:00 H', condition: 'Visita', stadium: 'E.L.F.',     rival: 'Atlético de San Luis' },
-      { id: 2,  jornada: 'J2',  date: 'Dom 17 Ene', time: '12:00 H', condition: 'Local',  stadium: 'E.O.U.',     rival: 'FC Juárez' },
-      { id: 3,  jornada: 'J3',  date: 'Dom 24 Ene', time: '19:00 H', condition: 'Visita', stadium: 'E.C.',       rival: 'Querétaro' },
-      { id: 4,  jornada: 'J4',  date: 'Vie 29 Ene', time: '21:00 H', condition: 'Local',  stadium: 'E.O.U.',     rival: 'Atlas' },
-      { id: 5,  jornada: 'J5',  date: 'Dom 7 Feb',  time: '21:00 H', condition: 'Visita', stadium: 'E.N.C.',     rival: 'León' },
-      { id: 6,  jornada: 'J6',  date: 'Sáb 13 Feb', time: '17:00 H', condition: 'Visita', stadium: 'E.H.',       rival: 'Pachuca' },
-      { id: 7,  jornada: 'J7',  date: 'Dom 21 Feb', time: '12:00 H', condition: 'Local',  stadium: 'E.O.U.',     rival: 'Atlante' },
-      { id: 8,  jornada: 'J8',  date: 'Dom 28 Feb', time: '17:00 H', condition: 'Local',  stadium: 'E.O.U.',     rival: 'Santos' },
-      { id: 9,  jornada: 'J9',  date: 'Vie 5 Mar',  time: '21:00 H', condition: 'Visita', stadium: 'E.V.',       rival: 'Necaxa' },
-      { id: 10, jornada: 'J10', date: 'Vie 12 Mar', time: '21:00 H', condition: 'Visita', stadium: 'E.U.',       rival: 'Tigres' },
-      { id: 11, jornada: 'J11', date: 'Dom 21 Mar', time: '19:00 H', condition: 'Local',  stadium: 'E.O.U.',     rival: 'Tijuana' },
-      { id: 12, jornada: 'J12', date: 'Sáb 3 Abr',  time: '21:00 H', condition: 'Visita', stadium: 'E.B.',       rival: 'Cruz Azul' },
-      { id: 13, jornada: 'J13', date: 'Dom 11 Abr', time: '12:00 H', condition: 'Local',  stadium: 'E.O.U.',     rival: 'Puebla' },
-      { id: 14, jornada: 'J14', date: 'Sáb 17 Abr', time: '19:00 H', condition: 'Local',  stadium: 'E.O.U.',     rival: 'Chivas' },
-      { id: 15, jornada: 'J15', date: 'Sáb 24 Abr', time: '21:00 H', condition: 'Visita', stadium: 'E.B.',       rival: 'América' },
-      { id: 16, jornada: 'J16', date: 'Sáb 1 May',  time: '19:00 H', condition: 'Local',  stadium: 'E.O.U.',     rival: 'Toluca' },
-      { id: 17, jornada: 'J17', date: 'Sáb 8 May',  time: '21:00 H', condition: 'Visita', stadium: 'E.B.B.V.A.', rival: 'Monterrey' }
+      { id: 1,  jornada: 'J1',  date: 'Sáb 9 Ene',  time: '17:00 H', kickoff: '2027-01-09T17:00:00-06:00', condition: 'Visita', stadium: 'E.L.F.',     rival: 'Atlético de San Luis' },
+      { id: 2,  jornada: 'J2',  date: 'Dom 17 Ene', time: '12:00 H', kickoff: '2027-01-17T12:00:00-06:00', condition: 'Local',  stadium: 'E.O.U.',     rival: 'FC Juárez' },
+      { id: 3,  jornada: 'J3',  date: 'Dom 24 Ene', time: '19:00 H', kickoff: '2027-01-24T19:00:00-06:00', condition: 'Visita', stadium: 'E.C.',       rival: 'Querétaro' },
+      { id: 4,  jornada: 'J4',  date: 'Vie 29 Ene', time: '21:00 H', kickoff: '2027-01-29T21:00:00-06:00', condition: 'Local',  stadium: 'E.O.U.',     rival: 'Atlas' },
+      { id: 5,  jornada: 'J5',  date: 'Dom 7 Feb',  time: '21:00 H', kickoff: '2027-02-07T21:00:00-06:00', condition: 'Visita', stadium: 'E.N.C.',     rival: 'León' },
+      { id: 6,  jornada: 'J6',  date: 'Sáb 13 Feb', time: '17:00 H', kickoff: '2027-02-13T17:00:00-06:00', condition: 'Visita', stadium: 'E.H.',       rival: 'Pachuca' },
+      { id: 7,  jornada: 'J7',  date: 'Dom 21 Feb', time: '12:00 H', kickoff: '2027-02-21T12:00:00-06:00', condition: 'Local',  stadium: 'E.O.U.',     rival: 'Atlante' },
+      { id: 8,  jornada: 'J8',  date: 'Dom 28 Feb', time: '17:00 H', kickoff: '2027-02-28T17:00:00-06:00', condition: 'Local',  stadium: 'E.O.U.',     rival: 'Santos' },
+      { id: 9,  jornada: 'J9',  date: 'Vie 5 Mar',  time: '21:00 H', kickoff: '2027-03-05T21:00:00-06:00', condition: 'Visita', stadium: 'E.V.',       rival: 'Necaxa' },
+      { id: 10, jornada: 'J10', date: 'Vie 12 Mar', time: '21:00 H', kickoff: '2027-03-12T21:00:00-06:00', condition: 'Visita', stadium: 'E.U.',       rival: 'Tigres' },
+      { id: 11, jornada: 'J11', date: 'Dom 21 Mar', time: '19:00 H', kickoff: '2027-03-21T19:00:00-06:00', condition: 'Local',  stadium: 'E.O.U.',     rival: 'Tijuana' },
+      { id: 12, jornada: 'J12', date: 'Sáb 3 Abr',  time: '21:00 H', kickoff: '2027-04-03T21:00:00-06:00', condition: 'Visita', stadium: 'E.B.',       rival: 'Cruz Azul' },
+      { id: 13, jornada: 'J13', date: 'Dom 11 Abr', time: '12:00 H', kickoff: '2027-04-11T12:00:00-06:00', condition: 'Local',  stadium: 'E.O.U.',     rival: 'Puebla' },
+      { id: 14, jornada: 'J14', date: 'Sáb 17 Abr', time: '19:00 H', kickoff: '2027-04-17T19:00:00-06:00', condition: 'Local',  stadium: 'E.O.U.',     rival: 'Chivas' },
+      { id: 15, jornada: 'J15', date: 'Sáb 24 Abr', time: '21:00 H', kickoff: '2027-04-24T21:00:00-06:00', condition: 'Visita', stadium: 'E.B.',       rival: 'América' },
+      { id: 16, jornada: 'J16', date: 'Sáb 1 May',  time: '19:00 H', kickoff: '2027-05-01T19:00:00-06:00', condition: 'Local',  stadium: 'E.O.U.',     rival: 'Toluca' },
+      { id: 17, jornada: 'J17', date: 'Sáb 8 May',  time: '21:00 H', kickoff: '2027-05-08T21:00:00-06:00', condition: 'Visita', stadium: 'E.B.B.V.A.', rival: 'Monterrey' }
     ];
 
+    const J1_KICKOFF_MS = new Date(MATCHES[0].kickoff).getTime();
     const EMPTY_PREDS = () => Array(17).fill(null);
 
     const DEFAULT_PARTICIPANTS = [
@@ -779,8 +791,8 @@
 
     const CONCA_QUICK_PICKS = [[2,0], [2,1], [1,0], [3,0], [1,1], [0,1]];
     const DEFAULT_CONCA_MATCHES = [
-      { id: 'c1', round: '1ra Ronda · Ida',    date: 'Jue 18 Feb', time: '17:00 H', condition: 'Visita', stadium: 'Sabina Park', rival: 'Portmore United' },
-      { id: 'c2', round: '1ra Ronda · Vuelta', date: 'Jue 25 Feb', time: '21:00 H', condition: 'Local',  stadium: 'E.O.U.',      rival: 'Portmore United' }
+      { id: 'c1', round: '1ra Ronda · Ida',    date: 'Jue 18 Feb', time: '17:00 H', kickoff: '2027-02-18T17:00:00-06:00', condition: 'Visita', stadium: 'Sabina Park', rival: 'Portmore United' },
+      { id: 'c2', round: '1ra Ronda · Vuelta', date: 'Jue 25 Feb', time: '21:00 H', kickoff: '2027-02-25T21:00:00-06:00', condition: 'Local',  stadium: 'E.O.U.',      rival: 'Portmore United' }
     ];
 
     // ==========================================
@@ -790,7 +802,7 @@
     let auth = null;
     let currentUser = null;
     let cloudReady = false;
-    let lastAuthErrorCode = '';
+    let pendingRender = false;
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'quiniela-pumas-2027';
 
     const state = {
@@ -803,10 +815,12 @@
       config: {
         adminPin: '2027',
         preseasonLocked: false,
+        preseasonForceOpen: false,
         hideOpenPredictions: true,
         applyBonus: true,
         participants: JSON.parse(JSON.stringify(DEFAULT_PARTICIPANTS))
       },
+      preseasonPicks: {},
       matchesData: {
         realScores: {},
         closedMatches: {}
@@ -821,10 +835,36 @@
     };
 
     let evolutionChart = null;
+    const SESSION_STORAGE_KEY = 'quiniela_pumas_cl2027_session';
 
-    // Referencias estrictas de Firestore
+    // Guardar y restaurar sesión activa al recargar la página
+    function saveSessionToStorage() {
+      try {
+        if (state.session.role === 'guest') {
+          sessionStorage.removeItem(SESSION_STORAGE_KEY);
+        } else {
+          sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(state.session));
+        }
+      } catch (e) {}
+    }
+
+    function restoreSessionFromStorage() {
+      try {
+        const raw = sessionStorage.getItem(SESSION_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && (parsed.role === 'admin' || (parsed.role === 'player' && parsed.playerId))) {
+          state.session = { role: parsed.role, playerId: parsed.playerId || null };
+        }
+      } catch (e) {}
+    }
+
+    // Referencias estrictas de Firestore (RULE 1)
     function getConfigDocRef() {
       return doc(db, 'artifacts', appId, 'public', 'data', 'quiniela_pumas_cl2027', 'config');
+    }
+    function getPreseasonDocRef() {
+      return doc(db, 'artifacts', appId, 'public', 'data', 'quiniela_pumas_cl2027', 'preseason');
     }
     function getMatchesDocRef() {
       return doc(db, 'artifacts', appId, 'public', 'data', 'quiniela_pumas_cl2027', 'matches');
@@ -836,30 +876,77 @@
       return doc(db, 'artifacts', appId, 'public', 'data', 'quiniela_pumas_cl2027', 'concachampions');
     }
 
+    // Protección contra borrado mientras el usuario teclea en un input
+    function isUserTypingInMain() {
+      const el = document.activeElement;
+      if (!el) return false;
+      const inMain = Boolean(el.closest && el.closest('main'));
+      if (!inMain) return false;
+      if (el.tagName === 'TEXTAREA') return true;
+      if (el.tagName === 'INPUT') {
+        const t = (el.type || '').toLowerCase();
+        return t === 'text' || t === 'number' || t === 'password' || t === 'search';
+      }
+      return false;
+    }
+
+    function scheduleRender() {
+      if (isUserTypingInMain()) {
+        pendingRender = true;
+        return;
+      }
+      pendingRender = false;
+      renderAll();
+    }
+
+    function normalizeParticipants(rawList) {
+      if (!Array.isArray(rawList) || rawList.length !== 8) {
+        return JSON.parse(JSON.stringify(DEFAULT_PARTICIPANTS));
+      }
+      return rawList.map((p, idx) => {
+        const def = DEFAULT_PARTICIPANTS[idx];
+        const preds = Array.isArray(p.preds) && p.preds.length === 17 ? [...p.preds] : EMPTY_PREDS();
+        return {
+          id: p.id || def.id,
+          name: p.name || def.name,
+          pin: p.pin || def.pin,
+          color: p.color || def.color,
+          preds
+        };
+      });
+    }
+
+    function applyPreseasonOverrides() {
+      if (!state.preseasonPicks || !state.config.participants) return;
+      state.config.participants.forEach(p => {
+        if (!Array.isArray(p.preds) || p.preds.length !== 17) p.preds = EMPTY_PREDS();
+        for (let i = 0; i < 17; i++) {
+          const val = state.preseasonPicks[`${p.id}_${i}`];
+          if (val === 'V' || val === 'E' || val === 'D') {
+            p.preds[i] = val;
+          }
+        }
+      });
+    }
+
     // ==========================================
-    // 3. CONEXIÓN FIREBASE Y SINCRONIZACIÓN
+    // 3. FIREBASE INIT & SINCRONIZACIÓN EN VIVO
     // ==========================================
     function setConnectionStatus(status, text) {
       const dot = document.getElementById('conn-dot');
       const label = document.getElementById('conn-text');
       if (label) label.textContent = text;
       if (!dot) return;
-      if (status === 'online') {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 inline-block';
-      } else if (status === 'error') {
-        dot.className = 'w-2 h-2 rounded-full bg-red-500 inline-block';
-      } else {
-        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse inline-block';
-      }
+      if (status === 'online') dot.className = 'w-2 h-2 rounded-full bg-emerald-400 inline-block';
+      else if (status === 'error') dot.className = 'w-2 h-2 rounded-full bg-red-500 inline-block';
+      else dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse inline-block';
     }
 
     function showCloudErrorBanner(msg) {
       const banner = document.getElementById('cloud-error-banner');
-      const detail = document.getElementById('cloud-error-detail');
-      if (banner && detail) {
-        detail.textContent = msg;
-        banner.classList.remove('hidden');
-      }
+      const txt = document.getElementById('cloud-error-text');
+      if (txt) txt.textContent = msg;
+      if (banner) banner.classList.remove('hidden');
     }
 
     function hideCloudErrorBanner() {
@@ -867,30 +954,41 @@
       if (banner) banner.classList.add('hidden');
     }
 
-    function normalizeParticipants(arr) {
-      if (!Array.isArray(arr) || arr.length !== 8) {
-        return JSON.parse(JSON.stringify(DEFAULT_PARTICIPANTS));
+    function handleCloudWriteError(err, label) {
+      console.error(`Error guardando ${label}:`, err);
+      const code = err?.code || 'error';
+      showCloudErrorBanner(`No se pudo guardar ${label} (${code}). Verifica tus Reglas de Firestore y configuración de Firebase.`);
+      showToast(`Error al guardar ${label} en la nube.`, 'error');
+    }
+
+    function resolveFirebaseConfig() {
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try {
+          return JSON.parse(__firebase_config);
+        } catch (e) {
+          console.error('Error parseando __firebase_config:', e);
+        }
       }
-      return arr.map((p, idx) => ({
-        id: p.id || DEFAULT_PARTICIPANTS[idx].id,
-        name: p.name || DEFAULT_PARTICIPANTS[idx].name,
-        pin: p.pin || DEFAULT_PARTICIPANTS[idx].pin,
-        color: p.color || DEFAULT_PARTICIPANTS[idx].color,
-        preds: Array.isArray(p.preds) && p.preds.length === 17 ? p.preds : EMPTY_PREDS()
-      }));
+      if (MANUAL_FIREBASE_CONFIG.apiKey && !MANUAL_FIREBASE_CONFIG.apiKey.startsWith('PEGA_AQUI')) {
+        return MANUAL_FIREBASE_CONFIG;
+      }
+      return null;
     }
 
     async function initFirebase() {
       try {
-        const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
-          ? JSON.parse(__firebase_config)
-          : MANUAL_FIREBASE_CONFIG;
+        const firebaseConfig = resolveFirebaseConfig();
+        if (!firebaseConfig) {
+          setConnectionStatus('error', 'Modo local (pega tu firebaseConfig para sincronizar)');
+          showCloudErrorBanner('Estás en modo local. Para conectar con tu base de datos en GitHub Pages, pega tus 6 datos de firebaseConfig al inicio del <script>.');
+          return;
+        }
 
         const app = initializeApp(firebaseConfig);
         db = initializeFirestore(app, { experimentalForceLongPolling: true });
         auth = getAuth(app);
 
-        // Intentar autenticación (anónima o custom token)
+        // RULE 3: Autenticar primero
         try {
           if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
             await signInWithCustomToken(auth, __initial_auth_token);
@@ -900,33 +998,44 @@
           currentUser = auth.currentUser;
         } catch (authErr) {
           console.warn('Auth warning:', authErr);
-          lastAuthErrorCode = authErr.code || authErr.message || 'auth-error';
+          currentUser = auth.currentUser || null;
         }
 
         cloudReady = true;
 
-        // Suscripción en tiempo real: Config
+        // Suscripción: Config
         onSnapshot(getConfigDocRef(), (snap) => {
           if (snap.exists()) {
             const data = snap.data();
             state.config = {
               adminPin: data.adminPin || '2027',
               preseasonLocked: Boolean(data.preseasonLocked),
+              preseasonForceOpen: Boolean(data.preseasonForceOpen),
               hideOpenPredictions: data.hideOpenPredictions !== undefined ? data.hideOpenPredictions : true,
               applyBonus: data.applyBonus !== undefined ? data.applyBonus : true,
               participants: normalizeParticipants(data.participants)
             };
+            applyPreseasonOverrides();
           }
           hideCloudErrorBanner();
           setConnectionStatus('online', 'En vivo 🟢 · Sincronizado');
-          renderAll();
+          scheduleRender();
         }, (err) => {
           console.error('Config snapshot error:', err);
           setConnectionStatus('error', 'Sin permiso en la nube');
-          showCloudErrorBanner(`Código: ${err.code || 'error'}. Revisa tus Reglas de Firestore y que "Anónimo" esté habilitado en Authentication.`);
+          showCloudErrorBanner(`Código: ${err.code || 'error'}. Revisa tus Reglas de Firestore y que "Anónimo" esté habilitado.`);
         });
 
-        // Suscripción en tiempo real: Matches Liga MX
+        // Suscripción: Pretemporada atómica
+        onSnapshot(getPreseasonDocRef(), (snap) => {
+          state.preseasonPicks = snap.exists() ? (snap.data() || {}) : {};
+          applyPreseasonOverrides();
+          scheduleRender();
+        }, (err) => {
+          console.error('Preseason snapshot error:', err);
+        });
+
+        // Suscripción: Matches Liga MX
         onSnapshot(getMatchesDocRef(), (snap) => {
           if (snap.exists()) {
             const data = snap.data();
@@ -937,25 +1046,28 @@
           } else {
             state.matchesData = { realScores: {}, closedMatches: {} };
           }
-          renderAll();
+          scheduleRender();
         }, (err) => {
           console.error('Matches snapshot error:', err);
         });
 
-        // Suscripción en tiempo real: Predicciones Liga MX
+        // Suscripción: Predicciones Liga MX
         onSnapshot(getPredictionsDocRef(), (snap) => {
           state.predictions = snap.exists() ? (snap.data() || {}) : {};
-          renderAll();
+          scheduleRender();
         }, (err) => {
           console.error('Predictions snapshot error:', err);
         });
 
-        // Suscripción en tiempo real: Concachampions (documento independiente)
+        // Suscripción: Concachampions
         onSnapshot(getConcaDocRef(), (snap) => {
           if (snap.exists()) {
             const d = snap.data();
             const list = Array.isArray(d.matches) && d.matches.length > 0
-              ? d.matches
+              ? d.matches.map(m => {
+                  const def = DEFAULT_CONCA_MATCHES.find(dm => dm.id === m.id);
+                  return def && !m.kickoff ? { ...m, kickoff: def.kickoff } : m;
+                })
               : JSON.parse(JSON.stringify(DEFAULT_CONCA_MATCHES));
             state.conca = {
               matches: list,
@@ -967,28 +1079,22 @@
               state.selectedConcaMatchId = state.conca.matches[0].id;
             }
           }
-          renderAll();
+          scheduleRender();
         }, (err) => {
           console.error('Concachampions snapshot error:', err);
         });
 
       } catch (err) {
         console.error('Firebase init error:', err);
-        setConnectionStatus('error', 'Modo local (sin conexión)');
-        showCloudErrorBanner(`No se pudo iniciar la nube (${err.message || err}).`);
-        renderAll();
+        setConnectionStatus('error', 'Sin conexión a la nube');
+        showCloudErrorBanner(`Error de conexión: ${err.message || err}`);
       }
     }
 
-    async function handleCloudWriteError(err, label) {
-      console.error(`Error saving ${label}:`, err);
-      const code = err.code || 'desconocido';
-      showCloudErrorBanner(`No se pudo guardar ${label} (${code}). ${lastAuthErrorCode ? 'Auth: ' + lastAuthErrorCode + '. ' : ''}Verifica las Reglas de Firestore en Firebase.`);
-      showToast(`Error al guardar (${code}).`, 'error');
-    }
-
-    async function saveConfigToCloud() {
-      renderAll();
+    // Escritores a Firestore
+    async function saveConfigToCloud(deferRender = false) {
+      if (deferRender) scheduleRender();
+      else renderAll();
       if (!db || !cloudReady) return true;
       try {
         await setDoc(getConfigDocRef(), state.config);
@@ -996,6 +1102,22 @@
         return true;
       } catch (err) {
         handleCloudWriteError(err, 'configuración');
+        return false;
+      }
+    }
+
+    async function saveSinglePreseasonPickToCloud(playerId, idx, val) {
+      const key = `${playerId}_${idx}`;
+      state.preseasonPicks[key] = val;
+      applyPreseasonOverrides();
+      renderAll();
+      if (!db || !cloudReady) return true;
+      try {
+        await setDoc(getPreseasonDocRef(), { [key]: val }, { merge: true });
+        hideCloudErrorBanner();
+        return true;
+      } catch (err) {
+        handleCloudWriteError(err, 'pretemporada');
         return false;
       }
     }
@@ -1015,13 +1137,12 @@
 
     async function saveSinglePredictionToCloud(matchId, playerId, pumas, rival) {
       const key = `${matchId}_${playerId}`;
-      state.predictions[key] = { pumas, rival, updatedAt: Date.now() };
+      const payload = { pumas, rival, updatedAt: Date.now() };
+      state.predictions[key] = payload;
       renderAll();
       if (!db || !cloudReady) return true;
       try {
-        await setDoc(getPredictionsDocRef(), {
-          [key]: { pumas, rival, updatedAt: Date.now() }
-        }, { merge: true });
+        await setDoc(getPredictionsDocRef(), { [key]: payload }, { merge: true });
         hideCloudErrorBanner();
         return true;
       } catch (err) {
@@ -1030,43 +1151,67 @@
       }
     }
 
-    async function saveConcaToCloud() {
+    async function saveSingleConcaPredictionToCloud(matchId, playerId, pumas, rival) {
+      const key = `${matchId}_${playerId}`;
+      const payload = { pumas, rival, updatedAt: Date.now() };
+      state.conca.predictions[key] = payload;
       renderAll();
       if (!db || !cloudReady) return true;
       try {
-        await setDoc(getConcaDocRef(), state.conca);
+        await setDoc(getConcaDocRef(), { predictions: { [key]: payload } }, { merge: true });
         hideCloudErrorBanner();
         return true;
       } catch (err) {
-        handleCloudWriteError(err, 'Concachampions');
+        handleCloudWriteError(err, 'pronóstico Concachampions');
+        return false;
+      }
+    }
+
+    async function saveConcaPartialToCloud(partialObj, label = 'Concachampions') {
+      renderAll();
+      if (!db || !cloudReady) return true;
+      try {
+        await setDoc(getConcaDocRef(), partialObj, { merge: true });
+        hideCloudErrorBanner();
+        return true;
+      } catch (err) {
+        handleCloudWriteError(err, label);
         return false;
       }
     }
 
     // ==========================================
-    // 4. LÓGICA DE PUNTUACIÓN Y ANÁLISIS
+    // 4. LÓGICA DE PUNTUACIÓN Y VALIDACIONES
     // ==========================================
+    function isValidScorePair(pumas, rival) {
+      return Number.isInteger(pumas) && Number.isInteger(rival) && pumas >= 0 && rival >= 0 && pumas <= 20 && rival <= 20;
+    }
+
+    function isPreseasonLockedEffective() {
+      if (state.config.preseasonLocked) return true;
+      if (state.config.preseasonForceOpen) return false;
+      return Date.now() >= J1_KICKOFF_MS;
+    }
+
     function getOutcomeFromScore(pumas, rival) {
       if (pumas > rival) return 'V';
       if (pumas === rival) return 'E';
       return 'D';
     }
 
-    function getPredictedTotalPoints(preds) {
-      return (preds || []).reduce((sum, p) => sum + (p === 'V' ? 3 : p === 'E' ? 1 : 0), 0);
-    }
-
     function getPreseasonCompletedCount(preds) {
       return (preds || []).filter(p => p === 'V' || p === 'E' || p === 'D').length;
     }
 
+    function getPredictedTotalPoints(preds) {
+      return (preds || []).reduce((sum, p) => sum + (p === 'V' ? 3 : p === 'E' ? 1 : 0), 0);
+    }
+
     function isExactScoreValidForPred(pumas, rival, seasonPred) {
-      const p = Number(pumas);
-      const r = Number(rival);
-      if (Number.isNaN(p) || Number.isNaN(r) || p < 0 || r < 0) return false;
-      if (seasonPred === 'V') return p > r;
-      if (seasonPred === 'E') return p === r;
-      if (seasonPred === 'D') return p < r;
+      if (!isValidScorePair(pumas, rival)) return false;
+      if (seasonPred === 'V') return pumas > rival;
+      if (seasonPred === 'E') return pumas === rival;
+      if (seasonPred === 'D') return pumas < rival;
       return false;
     }
 
@@ -1075,7 +1220,11 @@
       if (real && real.pumas !== null && real.pumas !== undefined && real.rival !== null && real.rival !== undefined) {
         return 'finished';
       }
-      if (state.matchesData.closedMatches[matchId]) {
+      const manual = state.matchesData.closedMatches[matchId];
+      if (manual === true) return 'closed';
+      if (manual === false) return 'open';
+      const match = MATCHES.find(m => m.id === matchId);
+      if (match && match.kickoff && Date.now() >= new Date(match.kickoff).getTime()) {
         return 'closed';
       }
       return 'open';
@@ -1090,28 +1239,63 @@
       if (!real || real.pumas === null || real.rival === null || real.pumas === undefined) {
         return { points: null, type: 'pending' };
       }
-
       const realP = Number(real.pumas);
       const realR = Number(real.rival);
       const realOutcome = getOutcomeFromScore(realP, realR);
       const seasonPred = participant.preds[matchId - 1];
       const exact = getPrediction(matchId, participant.id);
 
-      if (exact && exact.pumas !== null && exact.rival !== null && seasonPred) {
+      if (exact && exact.pumas !== null && exact.rival !== null) {
         const ep = Number(exact.pumas);
         const er = Number(exact.rival);
         if (isExactScoreValidForPred(ep, er, seasonPred) && ep === realP && er === realR) {
           return { points: 3, type: 'exact' };
         }
       }
-
       if (seasonPred && seasonPred === realOutcome) {
         return { points: 1, type: 'outcome' };
       }
       return { points: 0, type: 'miss' };
     }
 
-    function computeAnalytics() {
+    function getConcaMatchStatus(matchId) {
+      const real = state.conca.realScores[matchId];
+      if (real && real.pumas !== null && real.pumas !== undefined && real.rival !== null && real.rival !== undefined) {
+        return 'finished';
+      }
+      const manual = state.conca.closedMatches[matchId];
+      if (manual === true) return 'closed';
+      if (manual === false) return 'open';
+      const match = state.conca.matches.find(m => m.id === matchId);
+      if (match && match.kickoff && Date.now() >= new Date(match.kickoff).getTime()) {
+        return 'closed';
+      }
+      return 'open';
+    }
+
+    function getConcaPrediction(matchId, playerId) {
+      return state.conca.predictions[`${matchId}_${playerId}`] || null;
+    }
+
+    function computeConcaMatchPoints(matchId, playerId) {
+      const real = state.conca.realScores[matchId];
+      if (!real || real.pumas === null || real.rival === null || real.pumas === undefined) {
+        return { points: null, type: 'pending' };
+      }
+      const realP = Number(real.pumas);
+      const realR = Number(real.rival);
+      const pred = getConcaPrediction(matchId, playerId);
+      if (!pred || pred.pumas === null || pred.rival === null) {
+        return { points: 0, type: 'miss' };
+      }
+      const ep = Number(pred.pumas);
+      const er = Number(pred.rival);
+      if (ep === realP && er === realR) return { points: 3, type: 'exact' };
+      if (getOutcomeFromScore(ep, er) === getOutcomeFromScore(realP, realR)) return { points: 1, type: 'outcome' };
+      return { points: 0, type: 'miss' };
+    }
+
+    function computeLigaAnalytics() {
       let pumasRealPts = 0, pumasV = 0, pumasE = 0, pumasD = 0, playedCount = 0;
 
       MATCHES.forEach(m => {
@@ -1143,7 +1327,7 @@
         });
 
         const predPumasPts = getPredictedTotalPoints(p.preds);
-        const completedPreseason = getPreseasonCompletedCount(p.preds);
+        const completed = getPreseasonCompletedCount(p.preds);
         const diff = Math.abs(pumasRealPts - predPumasPts);
 
         return {
@@ -1155,7 +1339,7 @@
           outcomeCount,
           missCount,
           predPumasPts,
-          completedPreseason,
+          completed,
           diff,
           isBonusWinner: false,
           cumulative
@@ -1163,11 +1347,10 @@
       });
 
       let minDiff = Infinity;
-      const eligibleRows = rows.filter(r => r.completedPreseason > 0);
-      if (playedCount > 0 && eligibleRows.length > 0) {
-        eligibleRows.forEach(r => { if (r.diff < minDiff) minDiff = r.diff; });
-        eligibleRows.forEach(r => {
-          if (r.diff === minDiff) {
+      if (playedCount > 0) {
+        rows.forEach(r => { if (r.completed > 0 && r.diff < minDiff) minDiff = r.diff; });
+        rows.forEach(r => {
+          if (r.completed > 0 && r.diff === minDiff) {
             r.isBonusWinner = true;
             if (state.config.applyBonus) {
               r.bonusPts = 6;
@@ -1186,62 +1369,42 @@
 
       const nextMatch = MATCHES.find(m => getMatchStatus(m.id) !== 'finished') || null;
       const bonusWinners = playedCount > 0 ? rows.filter(r => r.isBonusWinner) : [];
-
-      return { pumasRealPts, pumasV, pumasE, pumasD, playedCount, minDiff, bonusWinners, nextMatch, rows };
-    }
-
-    // ---- Analítica de Concachampions ----
-    function getConcaMatchStatus(matchId) {
-      const real = state.conca.realScores[matchId];
-      if (real && real.pumas !== null && real.pumas !== undefined && real.rival !== null && real.rival !== undefined) {
-        return 'finished';
-      }
-      if (state.conca.closedMatches[matchId]) return 'closed';
-      return 'open';
-    }
-
-    function getConcaPrediction(matchId, playerId) {
-      return state.conca.predictions[`${matchId}_${playerId}`] || null;
-    }
-
-    function computeConcaMatchPoints(matchId, playerId) {
-      const real = state.conca.realScores[matchId];
-      if (!real || real.pumas === null || real.rival === null || real.pumas === undefined) {
-        return { points: null, type: 'pending' };
-      }
-      const pred = getConcaPrediction(matchId, playerId);
-      if (!pred || pred.pumas === null || pred.rival === null) {
-        return { points: 0, type: 'miss' };
-      }
-      const rp = Number(real.pumas), rr = Number(real.rival);
-      const pp = Number(pred.pumas), pr = Number(pred.rival);
-      if (pp === rp && pr === rr) return { points: 3, type: 'exact' };
-      if (getOutcomeFromScore(pp, pr) === getOutcomeFromScore(rp, rr)) return { points: 1, type: 'outcome' };
-      return { points: 0, type: 'miss' };
+      return { pumasRealPts, pumasV, pumasE, pumasD, playedCount, totalMatches: MATCHES.length, minDiff, bonusWinners, nextMatch, rows };
     }
 
     function computeConcaAnalytics() {
-      let playedCount = 0;
+      let pumasRealPts = 0, pumasV = 0, pumasE = 0, pumasD = 0, playedCount = 0;
+
       state.conca.matches.forEach(m => {
-        if (getConcaMatchStatus(m.id) === 'finished') playedCount++;
+        const real = state.conca.realScores[m.id];
+        if (real && real.pumas !== null && real.rival !== null && real.pumas !== undefined) {
+          playedCount++;
+          const out = getOutcomeFromScore(Number(real.pumas), Number(real.rival));
+          if (out === 'V') { pumasRealPts += 3; pumasV++; }
+          else if (out === 'E') { pumasRealPts += 1; pumasE++; }
+          else { pumasD++; }
+        }
       });
 
       const rows = state.config.participants.map(p => {
-        let matchPts = 0, exactCount = 0, outcomeCount = 0;
+        let matchPts = 0, exactCount = 0, outcomeCount = 0, missCount = 0;
         state.conca.matches.forEach(m => {
           const res = computeConcaMatchPoints(m.id, p.id);
           if (res.points !== null) {
             matchPts += res.points;
             if (res.type === 'exact') exactCount++;
             else if (res.type === 'outcome') outcomeCount++;
+            else missCount++;
           }
         });
         return {
           participant: p,
           matchPts,
+          bonusPts: 0,
+          totalPts: matchPts,
           exactCount,
           outcomeCount,
-          totalPts: matchPts
+          missCount
         };
       });
 
@@ -1251,23 +1414,24 @@
         return a.participant.name.localeCompare(b.participant.name);
       });
 
-      return { playedCount, totalMatches: state.conca.matches.length, rows };
+      const nextMatch = state.conca.matches.find(m => getConcaMatchStatus(m.id) !== 'finished') || null;
+      return { pumasRealPts, pumasV, pumasE, pumasD, playedCount, totalMatches: state.conca.matches.length, nextMatch, rows };
     }
 
     function computeCombinedAnalytics() {
-      const liga = computeAnalytics();
+      const liga = computeLigaAnalytics();
       const conca = computeConcaAnalytics();
-      const concaMap = {};
-      conca.rows.forEach(r => { concaMap[r.participant.id] = r; });
 
-      const rows = liga.rows.map(lr => {
-        const cr = concaMap[lr.participant.id] || { totalPts: 0, exactCount: 0, outcomeCount: 0 };
+      const rows = state.config.participants.map(p => {
+        const lr = liga.rows.find(x => x.participant.id === p.id);
+        const cr = conca.rows.find(x => x.participant.id === p.id);
         return {
-          participant: lr.participant,
+          participant: p,
           ligaPts: lr.totalPts,
           concaPts: cr.totalPts,
           exactCount: lr.exactCount + cr.exactCount,
           outcomeCount: lr.outcomeCount + cr.outcomeCount,
+          bonusPts: lr.bonusPts,
           totalPts: lr.totalPts + cr.totalPts
         };
       });
@@ -1278,11 +1442,21 @@
         return a.participant.name.localeCompare(b.participant.name);
       });
 
-      return { liga, conca, rows };
+      return {
+        playedCount: liga.playedCount + conca.playedCount,
+        totalMatches: liga.totalMatches + conca.totalMatches,
+        pumasRealPts: liga.pumasRealPts + conca.pumasRealPts,
+        pumasV: liga.pumasV + conca.pumasV,
+        pumasE: liga.pumasE + conca.pumasE,
+        pumasD: liga.pumasD + conca.pumasD,
+        nextMatch: liga.nextMatch || conca.nextMatch,
+        rows,
+        liga
+      };
     }
 
     // ==========================================
-    // 5. UTILIDADES DE INTERFAZ
+    // 5. UI HELPERS
     // ==========================================
     function escapeHtml(str) {
       return String(str ?? '')
@@ -1331,19 +1505,31 @@
     }
 
     function copyTextToClipboard(text, successMsg) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast(successMsg);
-      } catch (err) {
-        showToast('No se pudo copiar al portapapeles.', 'error');
-      } finally {
-        textarea.remove();
+      const fallbackCopy = () => {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        try { textarea.setSelectionRange(0, 99999); } catch (e) {}
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (err) {
+          showToast('No se pudo copiar al portapapeles.', 'error');
+        } finally {
+          textarea.remove();
+        }
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
       }
     }
 
@@ -1358,6 +1544,33 @@
         return `<span class="inline-flex items-center gap-1 ${compact ? 'px-1.5 py-0.5 text-[10px]' : 'px-2 py-0.5 text-xs'} rounded-lg font-bold bg-red-100 text-red-800 border border-red-200">✕ ${compact ? '' : 'Derrota'}</span>`;
       }
       return `<span class="inline-flex items-center ${compact ? 'px-1.5 py-0.5 text-[10px]' : 'px-2 py-0.5 text-xs'} rounded-lg font-semibold bg-slate-100 text-slate-400">Sin elegir</span>`;
+    }
+
+    function renderMissingBar(containerId, missingNames, matchLabel) {
+      const bar = document.getElementById(containerId);
+      if (!bar) return;
+      if (missingNames.length === 0) {
+        bar.className = 'rounded-2xl px-4 py-2.5 border bg-emerald-50 border-emerald-200 text-emerald-800 flex items-center justify-between gap-2 text-xs font-bold';
+        bar.innerHTML = `<span>✅ ¡Los 8 jugadores ya mandaron su marcador para ${escapeHtml(matchLabel)}!</span>`;
+        return;
+      }
+      bar.className = 'rounded-2xl px-4 py-2.5 border bg-amber-50 border-amber-200 text-amber-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs';
+      bar.innerHTML = `
+        <div class="font-semibold">
+          <span class="font-extrabold">⏳ Faltan ${missingNames.length} por mandar marcador:</span>
+          <span>${missingNames.map(n => escapeHtml(n)).join(', ')}</span>
+        </div>
+        <button type="button" class="btn-copy-missing px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-[11px] shrink-0 transition">
+          📋 Recordar en WhatsApp
+        </button>
+      `;
+      const btn = bar.querySelector('.btn-copy-missing');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const msg = `⏰ *Recordatorio Quiniela Pumas (${matchLabel})*\nFaltan por mandar marcador: ${missingNames.join(', ')}\n🌐 https://ebecerraqn.github.io/quiniela-pumas-2027/`;
+          copyTextToClipboard(msg, 'Recordatorio copiado para WhatsApp.');
+        });
+      }
     }
 
     // ==========================================
@@ -1380,7 +1593,15 @@
     }
 
     function renderTabs() {
+      const isAdmin = state.session.role === 'admin';
+      if (!isAdmin && state.activeTab === 'admin') {
+        state.activeTab = 'dashboard';
+      }
       document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.tab === 'admin' && !isAdmin) {
+          btn.className = 'tab-btn hidden';
+          return;
+        }
         const isActive = btn.dataset.tab === state.activeTab;
         btn.className = isActive
           ? 'tab-btn flex-1 sm:flex-none px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition whitespace-nowrap bg-pumas-gold text-pumas-dark shadow-sm'
@@ -1392,81 +1613,52 @@
     }
 
     function renderDashboard() {
-      const a = computeAnalytics();
-      const ca = computeConcaAnalytics();
-      const comb = computeCombinedAnalytics();
-
-      // KPIs (siempre muestran resumen Liga MX)
-      document.getElementById('kpi-played').textContent = a.playedCount;
-      document.getElementById('kpi-pumas-record').textContent = `${a.pumasV}V · ${a.pumasE}E · ${a.pumasD}D`;
-      document.getElementById('kpi-pumas-pts').textContent = a.pumasRealPts;
-
-      if (a.playedCount > 0 && a.bonusWinners.length > 0) {
-        const names = a.bonusWinners.map(w => w.participant.name).join(', ');
-        document.getElementById('kpi-bonus-summary').textContent = `Bono +6: ${names} (±${a.minDiff})`;
-      } else {
-        document.getElementById('kpi-bonus-summary').textContent = 'Bono +6: Pendiente';
-      }
-
-      if (a.nextMatch) {
-        document.getElementById('kpi-next-match').textContent = `${a.nextMatch.jornada} vs ${a.nextMatch.rival}`;
-        document.getElementById('kpi-next-meta').textContent = `${a.nextMatch.date} · ${a.nextMatch.time} · ${a.nextMatch.condition}`;
-      } else {
-        document.getElementById('kpi-next-match').textContent = 'Torneo Finalizado';
-        document.getElementById('kpi-next-meta').textContent = '17 / 17 jornadas completas';
-      }
-
-      // Actualizar botones de filtro
+      // Filter buttons
       document.querySelectorAll('.dash-filter-btn').forEach(btn => {
         const active = btn.dataset.filter === state.dashboardFilter;
         btn.className = active
-          ? 'dash-filter-btn px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-pumas-navy text-white shadow-sm'
-          : 'dash-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:bg-white';
+          ? 'dash-filter-btn px-3.5 py-2 rounded-lg text-xs font-extrabold transition bg-pumas-navy text-white shadow-sm'
+          : 'dash-filter-btn px-3.5 py-2 rounded-lg text-xs font-bold transition text-slate-600 hover:bg-slate-100';
       });
 
-      const bonusWrap = document.getElementById('dashboard-bonus-wrap');
-      const bonusChk = document.getElementById('dashboard-toggle-bonus');
-      bonusChk.checked = state.config.applyBonus;
-      bonusWrap.classList.toggle('hidden', state.dashboardFilter === 'conca');
-
-      const titleEl = document.getElementById('leaderboard-title');
-      const subEl = document.getElementById('leaderboard-subtitle');
-      const thead = document.getElementById('leaderboard-head');
+      const theadRow = document.getElementById('leaderboard-head-row');
       const tbody = document.getElementById('leaderboard-body');
+      const chartCard = document.getElementById('evolution-chart-card');
 
       if (state.dashboardFilter === 'liga') {
-        titleEl.textContent = 'Tabla General — Liga MX Clausura 2027';
-        subEl.textContent = 'Exacto = 3 pts (exclusivos) · Solo Resultado = 1 pt · Bono +6 pts al más cercano a puntos reales de Pumas';
+        const a = computeLigaAnalytics();
+        document.getElementById('kpi-played-label').textContent = 'Jornadas Jugadas';
+        document.getElementById('kpi-played').textContent = a.playedCount;
+        document.getElementById('kpi-played-total').textContent = `/ ${a.totalMatches}`;
+        document.getElementById('kpi-pumas-record').textContent = `${a.pumasV}V · ${a.pumasE}E · ${a.pumasD}D`;
+        document.getElementById('kpi-pumas-pts').textContent = a.pumasRealPts;
+        document.getElementById('kpi-bonus-summary').textContent = a.playedCount > 0 && a.bonusWinners.length > 0
+          ? `Bono +6: ${a.bonusWinners.map(w => w.participant.name).join(', ')} (±${a.minDiff})`
+          : 'Bono +6: Sin partidos';
+        document.getElementById('kpi-leader-name').textContent = a.playedCount > 0 ? a.rows[0].participant.name : 'Sin iniciar';
+        document.getElementById('kpi-leader-pts').textContent = a.playedCount > 0 ? `${a.rows[0].totalPts} pts (${a.rows[0].exactCount} exactos)` : '0 pts totales';
+        document.getElementById('kpi-next-match').textContent = a.nextMatch ? `${a.nextMatch.jornada} vs ${a.nextMatch.rival}` : 'Torneo Finalizado';
+        document.getElementById('kpi-next-meta').textContent = a.nextMatch ? `${a.nextMatch.date} · ${a.nextMatch.time} · ${a.nextMatch.condition}` : '17 / 17 completas';
 
-        if (a.playedCount > 0) {
-          document.getElementById('kpi-leader-name').textContent = a.rows[0].participant.name;
-          document.getElementById('kpi-leader-pts').textContent = `${a.rows[0].totalPts} pts (${a.rows[0].exactCount} exactos)`;
-        } else {
-          document.getElementById('kpi-leader-name').textContent = 'Sin iniciar';
-          document.getElementById('kpi-leader-pts').textContent = '0 pts totales';
-        }
+        document.getElementById('leaderboard-title').textContent = 'Tabla General — Liga MX Clausura 2027';
+        document.getElementById('leaderboard-subtitle').textContent = 'Exacto = 3 pts (exclusivos) · Solo Resultado = 1 pt · Bono +6 pts al más cercano a puntos reales de Pumas';
 
-        thead.innerHTML = `
-          <tr class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
-            <th class="py-3 px-3 text-center w-12">Pos</th>
-            <th class="py-3 px-3">Jugador</th>
-            <th class="py-3 px-2.5 text-center">Pred. Pumas</th>
-            <th class="py-3 px-2.5 text-center">Dif.</th>
-            <th class="py-3 px-2.5 text-center">🎯 Exactos</th>
-            <th class="py-3 px-2.5 text-center">✅ Res.</th>
-            <th class="py-3 px-2.5 text-center">Bono +6</th>
-            <th class="py-3 px-3 text-center bg-pumas-navy/5 text-pumas-navy">Total</th>
-          </tr>
+        theadRow.innerHTML = `
+          <th class="py-3 px-3 text-center w-12">Pos</th>
+          <th class="py-3 px-3">Participante</th>
+          <th class="py-3 px-2.5 text-center">Pts Quin.</th>
+          <th class="py-3 px-2.5 text-center">🎯 Exact.</th>
+          <th class="py-3 px-2.5 text-center">✅ Res.</th>
+          <th class="py-3 px-2.5 text-center">Pred. Pumas</th>
+          <th class="py-3 px-2.5 text-center">Dif.</th>
+          <th class="py-3 px-2.5 text-center">Bono +6</th>
+          <th class="py-3 px-3 text-center bg-pumas-navy/5 text-pumas-navy">Total</th>
         `;
 
         tbody.innerHTML = a.rows.map((r, idx) => {
           const pos = idx + 1;
           const medal = pos === 1 ? '🥇' : pos === 2 ? '🥈' : pos === 3 ? '🥉' : `<span class="font-bold text-slate-500">${pos}</span>`;
           const isMe = state.session.role === 'player' && state.session.playerId === r.participant.id;
-          const bonusCell = r.bonusPts > 0
-            ? `<span class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">+6</span>`
-            : `<span class="text-slate-300">—</span>`;
-
           return `
             <tr class="${isMe ? 'bg-pumas-goldSoft/60' : 'hover:bg-slate-50'} transition">
               <td class="py-3 px-3 text-center text-base">${medal}</td>
@@ -1477,43 +1669,47 @@
                   ${isMe ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-pumas-navy text-white">TÚ</span>' : ''}
                 </div>
               </td>
-              <td class="py-3 px-2.5 text-center text-slate-600 font-medium">${r.completedPreseason > 0 ? r.predPumasPts : '—'}</td>
-              <td class="py-3 px-2.5 text-center">
-                ${a.playedCount > 0 && r.completedPreseason > 0
-                  ? `<span class="px-1.5 py-0.5 rounded text-xs font-bold ${r.isBonusWinner ? 'bg-pumas-goldSoft text-pumas-navy border border-pumas-gold/40' : 'bg-slate-100 text-slate-600'}">±${r.diff}</span>`
-                  : '<span class="text-slate-300">—</span>'}
-              </td>
+              <td class="py-3 px-2.5 text-center font-semibold text-slate-700">${r.matchPts}</td>
               <td class="py-3 px-2.5 text-center font-bold text-emerald-700">${r.exactCount}</td>
               <td class="py-3 px-2.5 text-center font-semibold text-blue-700">${r.outcomeCount}</td>
-              <td class="py-3 px-2.5 text-center">${bonusCell}</td>
+              <td class="py-3 px-2.5 text-center text-slate-600 font-medium">${r.completed > 0 ? r.predPumasPts : '—'}</td>
+              <td class="py-3 px-2.5 text-center">
+                ${a.playedCount > 0 && r.completed > 0 ? `<span class="px-1.5 py-0.5 rounded text-xs font-bold ${r.isBonusWinner ? 'bg-pumas-goldSoft text-pumas-navy border border-pumas-gold/40' : 'bg-slate-100 text-slate-600'}">±${r.diff}</span>` : '<span class="text-slate-300">—</span>'}
+              </td>
+              <td class="py-3 px-2.5 text-center">${r.bonusPts > 0 ? '<span class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">+6</span>' : '<span class="text-slate-300">—</span>'}</td>
               <td class="py-3 px-3 text-center bg-pumas-navy/5 font-black text-base text-pumas-navy">${r.totalPts}</td>
             </tr>
           `;
         }).join('');
 
+        chartCard.classList.remove('hidden');
+        renderEvolutionChart(a);
+
       } else if (state.dashboardFilter === 'conca') {
-        titleEl.textContent = 'Tabla Concachampions 2027';
-        subEl.textContent = `Partidos jugados: ${ca.playedCount}/${ca.totalMatches} · Exacto = 3 pts (exclusivos) · Solo Resultado (V/E/D en 90') = 1 pt`;
+        const c = computeConcaAnalytics();
+        document.getElementById('kpi-played-label').textContent = 'Partidos Concachampions';
+        document.getElementById('kpi-played').textContent = c.playedCount;
+        document.getElementById('kpi-played-total').textContent = `/ ${c.totalMatches}`;
+        document.getElementById('kpi-pumas-record').textContent = `${c.pumasV}V · ${c.pumasE}E · ${c.pumasD}D`;
+        document.getElementById('kpi-pumas-pts').textContent = c.pumasRealPts;
+        document.getElementById('kpi-bonus-summary').textContent = 'Solo exacto (3) y resultado (1)';
+        document.getElementById('kpi-leader-name').textContent = c.playedCount > 0 ? c.rows[0].participant.name : 'Sin iniciar';
+        document.getElementById('kpi-leader-pts').textContent = c.playedCount > 0 ? `${c.rows[0].totalPts} pts (${c.rows[0].exactCount} exactos)` : '0 pts totales';
+        document.getElementById('kpi-next-match').textContent = c.nextMatch ? `${c.nextMatch.round}` : 'Sin pendientes';
+        document.getElementById('kpi-next-meta').textContent = c.nextMatch ? `vs ${c.nextMatch.rival} · ${c.nextMatch.date}` : `${c.totalMatches} jugados`;
 
-        if (ca.playedCount > 0) {
-          document.getElementById('kpi-leader-name').textContent = ca.rows[0].participant.name;
-          document.getElementById('kpi-leader-pts').textContent = `${ca.rows[0].totalPts} pts (Concachampions)`;
-        } else {
-          document.getElementById('kpi-leader-name').textContent = 'Sin iniciar';
-          document.getElementById('kpi-leader-pts').textContent = '0 pts Concachampions';
-        }
+        document.getElementById('leaderboard-title').textContent = 'Tabla General — 🌎 Concachampions 2027';
+        document.getElementById('leaderboard-subtitle').textContent = 'Exacto = 3 pts (exclusivos) · Solo Resultado en 90\' = 1 pt';
 
-        thead.innerHTML = `
-          <tr class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
-            <th class="py-3 px-3 text-center w-12">Pos</th>
-            <th class="py-3 px-3">Jugador</th>
-            <th class="py-3 px-2.5 text-center">🎯 Exactos</th>
-            <th class="py-3 px-2.5 text-center">✅ Res.</th>
-            <th class="py-3 px-3 text-center bg-pumas-navy/5 text-pumas-navy">Total</th>
-          </tr>
+        theadRow.innerHTML = `
+          <th class="py-3 px-3 text-center w-12">Pos</th>
+          <th class="py-3 px-3">Participante</th>
+          <th class="py-3 px-2.5 text-center">🎯 Exact.</th>
+          <th class="py-3 px-2.5 text-center">✅ Res.</th>
+          <th class="py-3 px-3 text-center bg-pumas-navy/5 text-pumas-navy">Total</th>
         `;
 
-        tbody.innerHTML = ca.rows.map((r, idx) => {
+        tbody.innerHTML = c.rows.map((r, idx) => {
           const pos = idx + 1;
           const medal = pos === 1 ? '🥇' : pos === 2 ? '🥈' : pos === 3 ? '🥉' : `<span class="font-bold text-slate-500">${pos}</span>`;
           const isMe = state.session.role === 'player' && state.session.playerId === r.participant.id;
@@ -1534,28 +1730,32 @@
           `;
         }).join('');
 
+        chartCard.classList.add('hidden');
+
       } else {
-        titleEl.textContent = 'Tabla Combinada — Liga MX + Concachampions 2027';
-        subEl.textContent = 'Suma total de puntos acumulados en ambos torneos oficiales del semestre.';
+        const comb = computeCombinedAnalytics();
+        document.getElementById('kpi-played-label').textContent = 'Partidos Totales';
+        document.getElementById('kpi-played').textContent = comb.playedCount;
+        document.getElementById('kpi-played-total').textContent = `/ ${comb.totalMatches}`;
+        document.getElementById('kpi-pumas-record').textContent = `${comb.pumasV}V · ${comb.pumasE}E · ${comb.pumasD}D`;
+        document.getElementById('kpi-pumas-pts').textContent = comb.pumasRealPts;
+        document.getElementById('kpi-bonus-summary').textContent = 'Liga MX + Concachampions';
+        document.getElementById('kpi-leader-name').textContent = comb.playedCount > 0 ? comb.rows[0].participant.name : 'Sin iniciar';
+        document.getElementById('kpi-leader-pts').textContent = comb.playedCount > 0 ? `${comb.rows[0].totalPts} pts acumulados` : '0 pts totales';
+        document.getElementById('kpi-next-match').textContent = comb.nextMatch ? (comb.nextMatch.jornada ? `${comb.nextMatch.jornada} vs ${comb.nextMatch.rival}` : `${comb.nextMatch.round}`) : 'Finalizado';
+        document.getElementById('kpi-next-meta').textContent = comb.nextMatch ? `${comb.nextMatch.date} · ${comb.nextMatch.time}` : 'Todo jugado';
 
-        if (a.playedCount > 0 || ca.playedCount > 0) {
-          document.getElementById('kpi-leader-name').textContent = comb.rows[0].participant.name;
-          document.getElementById('kpi-leader-pts').textContent = `${comb.rows[0].totalPts} pts combinados`;
-        } else {
-          document.getElementById('kpi-leader-name').textContent = 'Sin iniciar';
-          document.getElementById('kpi-leader-pts').textContent = '0 pts totales';
-        }
+        document.getElementById('leaderboard-title').textContent = 'Tabla Combinada — Liga MX + Concachampions 2027';
+        document.getElementById('leaderboard-subtitle').textContent = 'Suma total de puntos obtenidos en ambos torneos';
 
-        thead.innerHTML = `
-          <tr class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
-            <th class="py-3 px-3 text-center w-12">Pos</th>
-            <th class="py-3 px-3">Jugador</th>
-            <th class="py-3 px-2.5 text-center">🇲🇽 Liga MX</th>
-            <th class="py-3 px-2.5 text-center">🌎 Conca</th>
-            <th class="py-3 px-2.5 text-center">🎯 Exactos</th>
-            <th class="py-3 px-2.5 text-center">✅ Res.</th>
-            <th class="py-3 px-3 text-center bg-pumas-navy/5 text-pumas-navy">Total</th>
-          </tr>
+        theadRow.innerHTML = `
+          <th class="py-3 px-3 text-center w-12">Pos</th>
+          <th class="py-3 px-3">Participante</th>
+          <th class="py-3 px-2.5 text-center">🇲🇽 Liga MX</th>
+          <th class="py-3 px-2.5 text-center">🌎 Conca</th>
+          <th class="py-3 px-2.5 text-center">🎯 Exact.</th>
+          <th class="py-3 px-2.5 text-center">✅ Res.</th>
+          <th class="py-3 px-3 text-center bg-pumas-navy/5 text-pumas-navy">Total</th>
         `;
 
         tbody.innerHTML = comb.rows.map((r, idx) => {
@@ -1572,23 +1772,22 @@
                   ${isMe ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-pumas-navy text-white">TÚ</span>' : ''}
                 </div>
               </td>
-              <td class="py-3 px-2.5 text-center font-bold text-slate-700">${r.ligaPts}</td>
-              <td class="py-3 px-2.5 text-center font-bold text-teal-700">${r.concaPts}</td>
+              <td class="py-3 px-2.5 text-center font-semibold text-slate-700">${r.ligaPts}</td>
+              <td class="py-3 px-2.5 text-center font-semibold text-slate-700">${r.concaPts}</td>
               <td class="py-3 px-2.5 text-center font-bold text-emerald-700">${r.exactCount}</td>
               <td class="py-3 px-2.5 text-center font-semibold text-blue-700">${r.outcomeCount}</td>
               <td class="py-3 px-3 text-center bg-pumas-navy/5 font-black text-base text-pumas-navy">${r.totalPts}</td>
             </tr>
           `;
         }).join('');
-      }
 
-      renderEvolutionChart(a);
+        chartCard.classList.remove('hidden');
+        renderEvolutionChart(comb.liga);
+      }
     }
 
     function renderEvolutionChart(analytics) {
-      const canvas = document.getElementById('evolution-chart');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
+      const ctx = document.getElementById('evolution-chart').getContext('2d');
       const labels = MATCHES.map(m => m.jornada);
       const datasets = analytics.rows.map(r => ({
         label: r.participant.name,
@@ -1608,6 +1807,7 @@
         type: 'line',
         data: { labels, datasets },
         options: {
+          animation: false,
           responsive: true,
           maintainAspectRatio: false,
           interaction: { mode: 'index', intersect: false },
@@ -1626,103 +1826,72 @@
     }
 
     function renderPretemporada() {
-      const isLocked = state.config.preseasonLocked;
+      const isLocked = isPreseasonLockedEffective();
+      const isAutoLocked = !state.config.preseasonLocked && !state.config.preseasonForceOpen && Date.now() >= J1_KICKOFF_MS;
       const isAdmin = state.session.role === 'admin';
       const isPlayer = state.session.role === 'player';
 
       const badge = document.getElementById('preseason-lock-badge');
-      badge.textContent = isLocked ? '🔒 Pretemporada Bloqueada' : '🔓 Abierta para captura';
+      badge.textContent = isAutoLocked
+        ? '🔒 Bloqueada (Torneo iniciado)'
+        : isLocked
+          ? '🔒 Pretemporada Bloqueada'
+          : '🔓 Abierta para captura';
       badge.className = isLocked
         ? 'inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800'
         : 'inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800';
 
-      const lockBtn = document.getElementById('btn-preseason-admin-lock');
-      lockBtn.classList.toggle('hidden', !isAdmin);
-      lockBtn.textContent = isLocked ? '🔓 Desbloquear Pretemporada' : '🔒 Bloquear Pretemporada';
-
-      // Status cards of all 8 players
-      const statusContainer = document.getElementById('preseason-players-status');
-      statusContainer.innerHTML = state.config.participants.map(p => {
-        const done = getPreseasonCompletedCount(p.preds);
-        const pts = getPredictedTotalPoints(p.preds);
-        const complete = done === 17;
-        return `
-          <div class="p-2.5 rounded-xl border ${complete ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50 border-slate-200'} text-center">
-            <div class="flex items-center justify-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${p.color}"></span>
-              <span class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(p.name)}</span>
-            </div>
-            <p class="text-[11px] font-bold mt-1 ${complete ? 'text-emerald-700' : 'text-slate-500'}">${done}/17 · ${pts} pts</p>
-          </div>
-        `;
-      }).join('');
-
-      // Determine target participant
-      let targetPlayer = null;
-      const adminSel = document.getElementById('preseason-admin-player-select');
+      const adminControls = document.getElementById('preseason-admin-controls');
+      adminControls.classList.toggle('hidden', !isAdmin);
       if (isAdmin) {
-        adminSel.classList.remove('hidden');
-        adminSel.innerHTML = state.config.participants.map(p =>
-          `<option value="${p.id}" ${p.id === state.adminPreseasonPlayerId ? 'selected' : ''}>${escapeHtml(p.name)}</option>`
+        const sel = document.getElementById('preseason-admin-player');
+        sel.innerHTML = state.config.participants.map(p =>
+          `<option value="${p.id}" ${p.id === state.adminPreseasonPlayerId ? 'selected' : ''}>${escapeHtml(p.name)} (${getPreseasonCompletedCount(p.preds)}/17)</option>`
         ).join('');
-        targetPlayer = state.config.participants.find(p => p.id === state.adminPreseasonPlayerId) || state.config.participants[0];
-      } else {
-        adminSel.classList.add('hidden');
-        if (isPlayer) {
-          targetPlayer = state.config.participants.find(p => p.id === state.session.playerId) || null;
-        }
+        document.getElementById('btn-preseason-toggle-lock').textContent = isLocked ? '🔓 Desbloquear' : '🔒 Bloquear Pretemporada';
       }
 
-      document.getElementById('preseason-guest-callout').classList.toggle('hidden', Boolean(targetPlayer));
+      const guestBox = document.getElementById('preseason-guest-box');
+      const summaryBar = document.getElementById('preseason-summary-bar');
+      const grid = document.getElementById('preseason-grid');
 
-      const grid = document.getElementById('preseason-matches-grid');
-      if (!targetPlayer) {
-        document.getElementById('preseason-target-name').textContent = 'Inicia sesión para llenar tu quiniela';
-        document.getElementById('preseason-progress-txt').textContent = '0 / 17';
-        document.getElementById('preseason-pts-txt').textContent = '0 pts';
+      if (!isPlayer && !isAdmin) {
+        guestBox.classList.remove('hidden');
+        summaryBar.classList.add('hidden');
         grid.innerHTML = '';
         return;
       }
 
-      const canEdit = isAdmin || (isPlayer && !isLocked);
-      document.getElementById('preseason-target-name').textContent = targetPlayer.name + (canEdit ? '' : ' (Solo lectura)');
-      document.getElementById('preseason-progress-txt').textContent = `${getPreseasonCompletedCount(targetPlayer.preds)} / 17`;
-      document.getElementById('preseason-pts-txt').textContent = `${getPredictedTotalPoints(targetPlayer.preds)} pts`;
+      guestBox.classList.add('hidden');
+      summaryBar.classList.remove('hidden');
+
+      const targetId = isAdmin ? state.adminPreseasonPlayerId : state.session.playerId;
+      const targetPlayer = state.config.participants.find(p => p.id === targetId) || state.config.participants[0];
+      const canEdit = isAdmin || !isLocked;
+
+      document.getElementById('preseason-player-name').textContent = targetPlayer.name;
+      document.getElementById('preseason-progress').textContent = `${getPreseasonCompletedCount(targetPlayer.preds)} / 17`;
+      document.getElementById('preseason-pts').textContent = getPredictedTotalPoints(targetPlayer.preds);
 
       grid.innerHTML = MATCHES.map((m, idx) => {
-        const cur = targetPlayer.preds[idx];
+        const current = targetPlayer.preds[idx];
+        const btnCls = (val, activeCls) => `pre-pick-btn flex-1 py-2 rounded-xl text-xs font-extrabold border transition ${
+          current === val ? activeCls : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+        } ${!canEdit ? 'opacity-70 cursor-not-allowed' : 'active:scale-95'}`;
+
         return `
-          <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 flex flex-col justify-between gap-2.5">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <div class="flex items-center gap-1.5">
-                  <span class="px-2 py-0.5 rounded-md bg-pumas-navy text-white text-[10px] font-black">${m.jornada}</span>
-                  <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold ${m.condition === 'Local' ? 'bg-pumas-goldSoft text-pumas-navy' : 'bg-slate-100 text-slate-600'}">${m.condition}</span>
-                </div>
-                <p class="text-sm font-extrabold text-slate-900 mt-1">${escapeHtml(m.rival)}</p>
-                <p class="text-[11px] text-slate-400">${m.date} · ${m.time}</p>
+          <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 flex flex-col justify-between gap-2.5">
+            <div>
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-black text-pumas-navy">${m.jornada} · ${m.condition.toUpperCase()}</span>
+                <span class="text-slate-400 font-semibold">${m.date}</span>
               </div>
-              <div>${getPredBadgeHtml(cur, true)}</div>
+              <p class="text-sm font-extrabold text-slate-900 mt-0.5 truncate">vs ${escapeHtml(m.rival)}</p>
             </div>
-            <div class="grid grid-cols-3 gap-1.5">
-              <button type="button" data-idx="${idx}" data-val="V" ${!canEdit ? 'disabled' : ''}
-                class="pre-pick-btn py-2 rounded-xl text-xs font-extrabold border transition ${
-                  cur === 'V'
-                    ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-emerald-50'
-                } ${!canEdit ? 'opacity-60 cursor-not-allowed' : ''}">✓ Gana</button>
-              <button type="button" data-idx="${idx}" data-val="E" ${!canEdit ? 'disabled' : ''}
-                class="pre-pick-btn py-2 rounded-xl text-xs font-extrabold border transition ${
-                  cur === 'E'
-                    ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
-                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-blue-50'
-                } ${!canEdit ? 'opacity-60 cursor-not-allowed' : ''}">= Empate</button>
-              <button type="button" data-idx="${idx}" data-val="D" ${!canEdit ? 'disabled' : ''}
-                class="pre-pick-btn py-2 rounded-xl text-xs font-extrabold border transition ${
-                  cur === 'D'
-                    ? 'bg-red-600 text-white border-red-600 shadow-sm'
-                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-red-50'
-                } ${!canEdit ? 'opacity-60 cursor-not-allowed' : ''}">✕ Pierde</button>
+            <div class="flex items-center gap-1.5">
+              <button type="button" ${!canEdit ? 'disabled' : ''} data-idx="${idx}" data-val="V" class="${btnCls('V', 'bg-emerald-600 text-white border-emerald-600 shadow-sm')}">✓ Gana (3)</button>
+              <button type="button" ${!canEdit ? 'disabled' : ''} data-idx="${idx}" data-val="E" class="${btnCls('E', 'bg-blue-600 text-white border-blue-600 shadow-sm')}">= Emp (1)</button>
+              <button type="button" ${!canEdit ? 'disabled' : ''} data-idx="${idx}" data-val="D" class="${btnCls('D', 'bg-red-600 text-white border-red-600 shadow-sm')}">✕ Pierde</button>
             </div>
           </div>
         `;
@@ -1733,8 +1902,7 @@
           btn.addEventListener('click', async () => {
             const idx = Number(btn.dataset.idx);
             const val = btn.dataset.val;
-            targetPlayer.preds[idx] = val;
-            await saveConfigToCloud();
+            await saveSinglePreseasonPickToCloud(targetPlayer.id, idx, val);
           });
         });
       }
@@ -1742,6 +1910,7 @@
 
     function renderJornadas() {
       const selector = document.getElementById('match-selector');
+      const prevScrollLeft = selector.scrollLeft;
       selector.innerHTML = MATCHES.map(m => {
         const status = getMatchStatus(m.id);
         const real = state.matchesData.realScores[m.id];
@@ -1763,6 +1932,7 @@
           </button>
         `;
       }).join('');
+      selector.scrollLeft = prevScrollLeft;
 
       selector.querySelectorAll('.match-select-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1805,12 +1975,22 @@
         adminCtrl.classList.remove('hidden');
         document.getElementById('admin-real-pumas').value = status === 'finished' ? real.pumas : '';
         document.getElementById('admin-real-rival').value = status === 'finished' ? real.rival : '';
-        document.getElementById('btn-admin-toggle-close').textContent = state.matchesData.closedMatches[match.id] ? '🔓 Abrir Jornada' : '🔒 Cerrar Jornada';
+        document.getElementById('btn-admin-toggle-close').textContent = status === 'closed' ? '🔓 Abrir Jornada' : '🔒 Cerrar Jornada';
       } else {
         adminCtrl.classList.add('hidden');
       }
 
       document.getElementById('guest-banner').classList.toggle('hidden', state.session.role !== 'guest' || status !== 'open');
+
+      const missingBar = document.getElementById('jornadas-missing-bar');
+      if (status === 'finished') {
+        missingBar.classList.add('hidden');
+      } else {
+        const missingNames = state.config.participants
+          .filter(p => !getPrediction(match.id, p.id))
+          .map(p => p.name);
+        renderMissingBar('jornadas-missing-bar', missingNames, `${match.jornada} vs ${match.rival}`);
+      }
 
       const orderedParticipants = [...state.config.participants];
       if (state.session.role === 'player') {
@@ -1838,8 +2018,8 @@
         if (canEdit) {
           if (!seasonPred) {
             bodyHtml = `
-              <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800 font-semibold">
-                Primero elige Victoria, Empate o Derrota en la pestaña <strong>📋 Pretemporada</strong> para poder capturar marcador exacto.
+              <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs text-amber-900 font-semibold">
+                Primero elige tu predicción (✓ / = / ✕) en la pestaña <strong>📋 Pretemporada</strong> para poder cargar marcador exacto.
               </div>
             `;
           } else {
@@ -1865,7 +2045,7 @@
                     </div>
                     <span class="font-black text-slate-400 mt-3">-</span>
                     <div class="text-center">
-                      <span class="block text-[10px] font-bold uppercase text-slate-500 truncate max-w-[75px]">${escapeHtml(match.rival)}</span>
+                      <span class="block text-[10px] font-bold uppercase text-slate-500 truncate max-w-[80px]">${escapeHtml(match.rival)}</span>
                       <input type="number" min="0" max="20" placeholder="—" id="inp-r-${p.id}" value="${curR}"
                         class="w-14 h-11 text-center text-lg font-black rounded-xl bg-white border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-pumas-gold" />
                     </div>
@@ -1885,13 +2065,13 @@
         } else if (saved) {
           bodyHtml = shouldHide
             ? `<div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-center justify-between">
-                 <span class="text-xs font-semibold text-slate-500">Pronóstico oculto (Anti-Copia)</span>
-                 <span class="px-3 py-1 rounded-lg bg-slate-200 text-slate-700 font-black text-sm">Enviado 🔒 (? - ?)</span>
-               </div>`
+                <span class="text-xs font-semibold text-slate-500">Pronóstico oculto (Anti-Copia)</span>
+                <span class="px-3 py-1 rounded-lg bg-slate-200 text-slate-700 font-black text-sm">Enviado 🔒 (? - ?)</span>
+              </div>`
             : `<div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-center justify-between">
-                 <span class="text-xs font-semibold text-slate-500">Marcador pronosticado</span>
-                 <span class="px-3 py-1 rounded-lg bg-pumas-navy text-white font-black text-base">${saved.pumas} - ${saved.rival}</span>
-               </div>`;
+                <span class="text-xs font-semibold text-slate-500">Marcador pronosticado</span>
+                <span class="px-3 py-1 rounded-lg bg-pumas-navy text-white font-black text-base">${saved.pumas} - ${saved.rival}</span>
+              </div>`;
         } else {
           bodyHtml = `<div class="bg-slate-50 p-3 rounded-xl border border-dashed border-slate-300 text-center text-xs text-slate-400 font-medium">Sin marcador capturado todavía</div>`;
         }
@@ -1930,8 +2110,12 @@
             errEl.classList.remove('hidden');
             return;
           }
-          const gp = parseInt(pVal, 10);
-          const gr = parseInt(rVal, 10);
+          const gp = Number(pVal), gr = Number(rVal);
+          if (!isValidScorePair(gp, gr)) {
+            errEl.textContent = 'Marcador inválido. Ingresa números enteros entre 0 y 20.';
+            errEl.classList.remove('hidden');
+            return;
+          }
           if (!isExactScoreValidForPred(gp, gr, seasonPred)) {
             const rule = seasonPred === 'V' ? 'Pumas debe anotar MÁS goles.' : seasonPred === 'E' ? 'Debe ser un EMPATE.' : 'Pumas debe anotar MENOS goles.';
             errEl.textContent = `Marcador inválido para tu predicción de pretemporada. ${rule}`;
@@ -1947,57 +2131,57 @@
       grid.querySelectorAll('.quick-pick-btn').forEach(btn => {
         btn.addEventListener('click', async () => {
           const pid = btn.dataset.pid;
-          const qp = Number(btn.dataset.qp);
-          const qr = Number(btn.dataset.qr);
+          const qp = Number(btn.dataset.qp), qr = Number(btn.dataset.qr);
           const ok = await saveSinglePredictionToCloud(match.id, pid, qp, qr);
           if (ok) showToast(`Pronóstico guardado (${qp} - ${qr}).`);
         });
       });
     }
 
-    // ---- Renderizado de Concachampions ----
     function renderConcachampions() {
       const isAdmin = state.session.role === 'admin';
-      const isPlayer = state.session.role === 'player';
+      document.getElementById('conca-admin-toolbar').classList.toggle('hidden', !isAdmin);
 
-      // Botones admin para agregar partidos
-      document.getElementById('btn-conca-toggle-add').classList.toggle('hidden', !isAdmin);
-      document.getElementById('btn-conca-quick-octavos').classList.toggle('hidden', !isAdmin);
-      document.getElementById('conca-match-meta-admin').classList.toggle('hidden', !isAdmin);
+      if (!state.conca.matches || state.conca.matches.length === 0) {
+        state.conca.matches = JSON.parse(JSON.stringify(DEFAULT_CONCA_MATCHES));
+      }
+      if (!state.conca.matches.some(m => m.id === state.selectedConcaMatchId)) {
+        state.selectedConcaMatchId = state.conca.matches[0].id;
+      }
 
-      // Selector horizontal de partidos Concachampions
       const selector = document.getElementById('conca-match-selector');
+      const prevConcaScrollLeft = selector.scrollLeft;
       selector.innerHTML = state.conca.matches.map(m => {
-        const st = getConcaMatchStatus(m.id);
+        const status = getConcaMatchStatus(m.id);
         const real = state.conca.realScores[m.id];
-        const isSel = m.id === state.selectedConcaMatchId;
-        const dotColor = st === 'finished' ? 'bg-emerald-400' : st === 'closed' ? 'bg-amber-400' : 'bg-blue-400';
+        const isSelected = m.id === state.selectedConcaMatchId;
+        const dotColor = status === 'finished' ? 'bg-emerald-400' : status === 'closed' ? 'bg-amber-400' : 'bg-blue-400';
 
         return `
-          <button type="button" data-cmid="${m.id}" class="conca-select-btn shrink-0 px-3 py-2 rounded-xl border text-left transition min-w-[135px] ${
-            isSel ? 'bg-pumas-navy text-white border-pumas-navy shadow-md' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
+          <button type="button" data-conca-id="${m.id}" class="conca-select-btn shrink-0 px-3.5 py-2 rounded-xl border text-left transition min-w-[140px] ${
+            isSelected
+              ? 'bg-pumas-navy text-white border-pumas-navy shadow-md'
+              : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
           }">
             <div class="flex items-center justify-between gap-1.5">
               <span class="text-[11px] font-extrabold truncate">${escapeHtml(m.round)}</span>
               <span class="w-2 h-2 rounded-full shrink-0 ${dotColor}"></span>
             </div>
-            <p class="text-xs font-bold truncate mt-0.5 ${isSel ? 'text-pumas-goldLight' : 'text-slate-600'}">vs ${escapeHtml(m.rival)}</p>
-            ${st === 'finished' ? `<p class="text-[11px] font-black mt-0.5 ${isSel ? 'text-white' : 'text-pumas-navy'}">${real.pumas} - ${real.rival}</p>` : ''}
+            <p class="text-[11px] font-medium truncate mt-0.5 ${isSelected ? 'text-pumas-goldLight' : 'text-slate-500'}">vs ${escapeHtml(m.rival)}</p>
+            ${status === 'finished' ? `<p class="text-[11px] font-black mt-0.5 ${isSelected ? 'text-white' : 'text-pumas-navy'}">${real.pumas} - ${real.rival}</p>` : ''}
           </button>
         `;
       }).join('');
+      selector.scrollLeft = prevConcaScrollLeft;
 
       selector.querySelectorAll('.conca-select-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.selectedConcaMatchId = btn.dataset.cmid;
+          state.selectedConcaMatchId = btn.dataset.concaId;
           renderConcachampions();
         });
       });
 
       const match = state.conca.matches.find(m => m.id === state.selectedConcaMatchId) || state.conca.matches[0];
-      if (!match) return;
-      state.selectedConcaMatchId = match.id;
-
       const status = getConcaMatchStatus(match.id);
       const real = state.conca.realScores[match.id];
 
@@ -2006,7 +2190,7 @@
       document.getElementById('conca-match-title').textContent = match.condition === 'Local'
         ? `Pumas UNAM vs ${match.rival}`
         : `${match.rival} vs Pumas UNAM`;
-      document.getElementById('conca-match-meta').textContent = `${match.date || 'Por definir'} · ${match.time || 'Por definir'} · Estadio ${match.stadium || 'Por definir'}`;
+      document.getElementById('conca-match-meta').textContent = `${match.date} · ${match.time} · ${match.stadium}`;
 
       const pill = document.getElementById('conca-status-pill');
       if (status === 'finished') {
@@ -2026,36 +2210,46 @@
         document.getElementById('conca-official-rival').textContent = '—';
       }
 
+      document.getElementById('conca-match-edit-btns').classList.toggle('hidden', !isAdmin);
       const adminCtrl = document.getElementById('conca-match-admin-controls');
       adminCtrl.classList.toggle('hidden', !isAdmin);
       if (isAdmin) {
         document.getElementById('conca-admin-real-pumas').value = status === 'finished' ? real.pumas : '';
         document.getElementById('conca-admin-real-rival').value = status === 'finished' ? real.rival : '';
-        document.getElementById('btn-conca-toggle-close').textContent = state.conca.closedMatches[match.id] ? '🔓 Abrir' : '🔒 Cerrar';
+        document.getElementById('btn-conca-toggle-close').textContent = status === 'closed' ? '🔓 Abrir' : '🔒 Cerrar';
       }
 
       document.getElementById('conca-guest-banner').classList.toggle('hidden', state.session.role !== 'guest' || status !== 'open');
 
-      // Tarjetas de los 8 jugadores
-      const ordered = [...state.config.participants];
-      if (isPlayer) {
-        ordered.sort((a, b) => (a.id === state.session.playerId ? -1 : b.id === state.session.playerId ? 1 : 0));
+      const concaMissingBar = document.getElementById('conca-missing-bar');
+      if (status === 'finished') {
+        concaMissingBar.classList.add('hidden');
+      } else {
+        const missingNames = state.config.participants
+          .filter(p => !getConcaPrediction(match.id, p.id))
+          .map(p => p.name);
+        renderMissingBar('conca-missing-bar', missingNames, `${match.round} vs ${match.rival}`);
+      }
+
+      const orderedParticipants = [...state.config.participants];
+      if (state.session.role === 'player') {
+        orderedParticipants.sort((a, b) => (a.id === state.session.playerId ? -1 : b.id === state.session.playerId ? 1 : 0));
       }
 
       const grid = document.getElementById('conca-participants-grid');
-      grid.innerHTML = ordered.map(p => {
+      grid.innerHTML = orderedParticipants.map(p => {
         const saved = getConcaPrediction(match.id, p.id);
-        const isMe = isPlayer && state.session.playerId === p.id;
+        const isMe = state.session.role === 'player' && state.session.playerId === p.id;
         const canEdit = (isMe && status === 'open') || (isAdmin && status !== 'finished');
         const shouldHide = status === 'open' && state.config.hideOpenPredictions && !isMe && !isAdmin;
         const res = computeConcaMatchPoints(match.id, p.id);
 
-        let badge = '';
-        if (res.type === 'exact') badge = `<span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-100 text-emerald-800">+3 🎯 Exacto</span>`;
-        else if (res.type === 'outcome') badge = `<span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-blue-100 text-blue-800">+1 ✅ Resultado</span>`;
-        else if (res.type === 'miss') badge = `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-red-50 text-red-600">0 ❌</span>`;
-        else if (saved) badge = `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Guardado ✓</span>`;
-        else badge = `<span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-500">Pendiente</span>`;
+        let statusBadge = '';
+        if (res.type === 'exact') statusBadge = `<span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-100 text-emerald-800">+3 🎯 Exacto</span>`;
+        else if (res.type === 'outcome') statusBadge = `<span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-blue-100 text-blue-800">+1 ✅ Resultado</span>`;
+        else if (res.type === 'miss') statusBadge = `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-red-50 text-red-600">0 ❌</span>`;
+        else if (saved) statusBadge = `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Guardado ✓</span>`;
+        else statusBadge = `<span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-500">Pendiente</span>`;
 
         let bodyHtml = '';
         if (canEdit) {
@@ -2099,13 +2293,13 @@
         } else if (saved) {
           bodyHtml = shouldHide
             ? `<div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-center justify-between">
-                 <span class="text-xs font-semibold text-slate-500">Pronóstico oculto (Anti-Copia)</span>
-                 <span class="px-3 py-1 rounded-lg bg-slate-200 text-slate-700 font-black text-sm">Enviado 🔒 (? - ?)</span>
-               </div>`
+                <span class="text-xs font-semibold text-slate-500">Pronóstico oculto (Anti-Copia)</span>
+                <span class="px-3 py-1 rounded-lg bg-slate-200 text-slate-700 font-black text-sm">Enviado 🔒 (? - ?)</span>
+              </div>`
             : `<div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-center justify-between">
-                 <span class="text-xs font-semibold text-slate-500">Marcador pronosticado</span>
-                 <span class="px-3 py-1 rounded-lg bg-pumas-navy text-white font-black text-base">${saved.pumas} - ${saved.rival}</span>
-               </div>`;
+                <span class="text-xs font-semibold text-slate-500">Marcador pronosticado (90')</span>
+                <span class="px-3 py-1 rounded-lg bg-pumas-navy text-white font-black text-base">${saved.pumas} - ${saved.rival}</span>
+              </div>`;
         } else {
           bodyHtml = `<div class="bg-slate-50 p-3 rounded-xl border border-dashed border-slate-300 text-center text-xs text-slate-400 font-medium">Sin marcador capturado todavía</div>`;
         }
@@ -2115,15 +2309,12 @@
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background-color:${p.color}"></span>
-                <div>
-                  <div class="flex items-center gap-1.5">
-                    <h4 class="font-extrabold text-slate-900 text-sm">${escapeHtml(p.name)}</h4>
-                    ${isMe ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-pumas-navy text-white">TU PRONÓSTICO</span>' : ''}
-                  </div>
-                  <p class="text-[11px] text-slate-400 mt-0.5">Pronóstico libre (90 min)</p>
+                <div class="flex items-center gap-1.5">
+                  <h4 class="font-extrabold text-slate-900 text-sm">${escapeHtml(p.name)}</h4>
+                  ${isMe ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-pumas-navy text-white">TU PRONÓSTICO</span>' : ''}
                 </div>
               </div>
-              <div>${badge}</div>
+              <div>${statusBadge}</div>
             </div>
             ${bodyHtml}
           </div>
@@ -2135,17 +2326,10 @@
           const pid = btn.dataset.pid;
           const pv = document.getElementById(`conca-p-${pid}`).value;
           const rv = document.getElementById(`conca-r-${pid}`).value;
-          if (pv === '' || rv === '') {
-            showToast('Ingresa ambos marcadores.', 'error');
-            return;
-          }
-          const gp = parseInt(pv, 10), gr = parseInt(rv, 10);
-          if (Number.isNaN(gp) || Number.isNaN(gr) || gp < 0 || gr < 0) {
-            showToast('Marcador inválido.', 'error');
-            return;
-          }
-          state.conca.predictions[`${match.id}_${pid}`] = { pumas: gp, rival: gr, updatedAt: Date.now() };
-          const ok = await saveConcaToCloud();
+          if (pv === '' || rv === '') { showToast('Ingresa ambos marcadores.', 'error'); return; }
+          const gp = Number(pv), gr = Number(rv);
+          if (!isValidScorePair(gp, gr)) { showToast('Marcador inválido (enteros entre 0 y 20).', 'error'); return; }
+          const ok = await saveSingleConcaPredictionToCloud(match.id, pid, gp, gr);
           if (ok) showToast(`Pronóstico Concachampions guardado (${gp} - ${gr}).`);
         });
       });
@@ -2154,8 +2338,7 @@
         btn.addEventListener('click', async () => {
           const pid = btn.dataset.pid;
           const qp = Number(btn.dataset.qp), qr = Number(btn.dataset.qr);
-          state.conca.predictions[`${match.id}_${pid}`] = { pumas: qp, rival: qr, updatedAt: Date.now() };
-          const ok = await saveConcaToCloud();
+          const ok = await saveSingleConcaPredictionToCloud(match.id, pid, qp, qr);
           if (ok) showToast(`Pronóstico Concachampions guardado (${qp} - ${qr}).`);
         });
       });
@@ -2165,6 +2348,7 @@
       const thead = document.getElementById('matrix-head');
       const tbody = document.getElementById('matrix-body');
       const tfoot = document.getElementById('matrix-foot');
+      const hideOthersPreseason = !isPreseasonLockedEffective() && state.config.hideOpenPredictions;
 
       thead.innerHTML = `
         <tr class="bg-slate-50 text-[11px] font-bold uppercase text-slate-600 border-b border-slate-200">
@@ -2181,7 +2365,7 @@
         </tr>
       `;
 
-      const ligaRowsHtml = MATCHES.map(m => {
+      const ligaRows = MATCHES.map(m => {
         const status = getMatchStatus(m.id);
         const real = state.matchesData.realScores[m.id];
 
@@ -2203,6 +2387,7 @@
               const isMe = state.session.role === 'player' && state.session.playerId === p.id;
               const isAdmin = state.session.role === 'admin';
               const shouldHide = status === 'open' && state.config.hideOpenPredictions && !isMe && !isAdmin;
+              const hidePreseasonCell = hideOthersPreseason && !isMe && !isAdmin;
               const res = computeMatchParticipantPoints(m.id, p);
 
               let ptsTag = '';
@@ -2210,13 +2395,15 @@
               else if (res.type === 'outcome') ptsTag = `<span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-1 rounded">+1</span>`;
               else if (res.type === 'miss') ptsTag = `<span class="text-[10px] font-semibold text-red-500">0</span>`;
 
+              const badgeHtml = hidePreseasonCell
+                ? (pred ? '<span class="inline-flex items-center px-1.5 py-0.5 text-[10px] rounded-lg font-bold bg-slate-200 text-slate-600">🔒</span>' : getPredBadgeHtml(null, true))
+                : getPredBadgeHtml(pred, true);
               const scoreTxt = saved ? (shouldHide ? '🔒' : `${saved.pumas}-${saved.rival}`) : '';
-
               return `
                 <td class="py-2 px-1.5 text-center border-l border-slate-100">
                   <div class="flex flex-col items-center gap-0.5">
                     <div class="flex items-center gap-1">
-                      ${getPredBadgeHtml(pred, true)}
+                      ${badgeHtml}
                       ${ptsTag}
                     </div>
                     ${scoreTxt ? `<span class="text-[11px] font-bold text-slate-700">${scoreTxt}</span>` : ''}
@@ -2228,29 +2415,27 @@
         `;
       }).join('');
 
-      // Separador y partidos de Concachampions en la Matriz
-      const concaHeaderRow = `
-        <tr class="bg-teal-900 text-white">
-          <td colspan="${state.config.participants.length + 2}" class="py-2 px-3 text-[11px] font-extrabold uppercase tracking-wider">
-            🌎 Concachampions 2027 · Eliminación Directa (3 pts exacto · 1 pt resultado 90')
+      const concaSeparator = `
+        <tr class="bg-[#0B4F6C]/10 border-t-2 border-pumas-navy/30">
+          <td colspan="${state.config.participants.length + 2}" class="py-2.5 px-3 font-extrabold text-pumas-navy text-xs">
+            🌎 Concachampions 2027 (Pronóstico directo · 3 pts Exacto / 1 pt Resultado)
           </td>
         </tr>
       `;
 
-      const concaRowsHtml = state.conca.matches.map(m => {
+      const concaRows = (state.conca.matches || []).map(m => {
         const status = getConcaMatchStatus(m.id);
         const real = state.conca.realScores[m.id];
 
         return `
-          <tr class="bg-teal-50/30 hover:bg-teal-50/70">
-            <td class="py-2.5 px-3 sticky left-0 bg-teal-50/90 border-r border-slate-100">
+          <tr class="hover:bg-slate-50/70">
+            <td class="py-2.5 px-3 sticky left-0 bg-white border-r border-slate-100">
               <div class="flex items-center gap-1.5">
-                <span class="font-black text-teal-800">${escapeHtml(m.round)}</span>
+                <span class="font-black text-[#0B4F6C] truncate">${escapeHtml(m.round)}</span>
               </div>
-              <span class="block font-semibold text-slate-800 truncate">vs ${escapeHtml(m.rival)}</span>
-              <span class="text-[10px] text-slate-500">${escapeHtml(m.condition || 'Local')} · ${escapeHtml(m.date || '')}</span>
+              <span class="text-[10px] text-slate-500 font-semibold block truncate">vs ${escapeHtml(m.rival)} · ${m.date}</span>
             </td>
-            <td class="py-2.5 px-2 text-center font-black ${status === 'finished' ? 'text-teal-900 bg-pumas-goldSoft/60' : 'text-slate-300'}">
+            <td class="py-2.5 px-2 text-center font-black ${status === 'finished' ? 'text-pumas-navy bg-pumas-goldSoft/60' : 'text-slate-300'}">
               ${status === 'finished' ? `${real.pumas}-${real.rival}` : '—'}
             </td>
             ${state.config.participants.map(p => {
@@ -2265,34 +2450,17 @@
               else if (res.type === 'outcome') ptsTag = `<span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-1 rounded">+1</span>`;
               else if (res.type === 'miss') ptsTag = `<span class="text-[10px] font-semibold text-red-500">0</span>`;
 
-              if (!saved) {
-                return `
-                  <td class="py-2 px-1.5 text-center border-l border-slate-100">
-                    <div class="flex flex-col items-center gap-0.5">
-                      <span class="text-slate-300">—</span>
-                      ${ptsTag}
-                    </div>
-                  </td>
-                `;
-              }
+              const derivedPred = saved && !shouldHide ? getOutcomeFromScore(Number(saved.pumas), Number(saved.rival)) : null;
+              const scoreTxt = saved ? (shouldHide ? '🔒' : `${saved.pumas}-${saved.rival}`) : '—';
 
-              if (shouldHide) {
-                return `
-                  <td class="py-2 px-1.5 text-center border-l border-slate-100">
-                    <span class="text-xs font-bold text-slate-500">🔒</span>
-                  </td>
-                `;
-              }
-
-              const predOutcome = getOutcomeFromScore(Number(saved.pumas), Number(saved.rival));
               return `
                 <td class="py-2 px-1.5 text-center border-l border-slate-100">
                   <div class="flex flex-col items-center gap-0.5">
                     <div class="flex items-center gap-1">
-                      ${getPredBadgeHtml(predOutcome, true)}
+                      ${derivedPred ? getPredBadgeHtml(derivedPred, true) : ''}
                       ${ptsTag}
                     </div>
-                    <span class="text-[11px] font-bold text-slate-700">${saved.pumas}-${saved.rival}</span>
+                    <span class="text-[11px] font-bold ${saved ? 'text-slate-800' : 'text-slate-300'}">${scoreTxt}</span>
                   </div>
                 </td>
               `;
@@ -2301,15 +2469,18 @@
         `;
       }).join('');
 
-      tbody.innerHTML = ligaRowsHtml + concaHeaderRow + concaRowsHtml;
+      tbody.innerHTML = ligaRows + concaSeparator + concaRows;
 
       tfoot.innerHTML = `
         <tr>
-          <td class="py-3 px-3 sticky left-0 bg-pumas-navy z-10">Pts Predichos Pumas (Liga MX)</td>
-          <td class="py-3 px-2 text-center text-pumas-goldLight">${computeAnalytics().pumasRealPts} real</td>
-          ${state.config.participants.map(p => `
-            <td class="py-3 px-2 text-center text-pumas-goldLight text-sm font-black">${getPredictedTotalPoints(p.preds)}</td>
-          `).join('')}
+          <td class="py-3 px-3 sticky left-0 bg-pumas-navy z-10">Pts Predichos Liga MX</td>
+          <td class="py-3 px-2 text-center text-pumas-goldLight">${computeLigaAnalytics().pumasRealPts} real</td>
+          ${state.config.participants.map(p => {
+            const isMe = state.session.role === 'player' && state.session.playerId === p.id;
+            const isAdmin = state.session.role === 'admin';
+            const hideFooter = hideOthersPreseason && !isMe && !isAdmin;
+            return `<td class="py-3 px-2 text-center text-pumas-goldLight text-sm font-black">${hideFooter ? '🔒' : getPredictedTotalPoints(p.preds)}</td>`;
+          }).join('')}
         </tr>
       `;
     }
@@ -2320,7 +2491,7 @@
       document.getElementById('admin-unlocked-view').classList.toggle('hidden', !isAdmin);
       if (!isAdmin) return;
 
-      document.getElementById('admin-toggle-lock-preseason').checked = state.config.preseasonLocked;
+      document.getElementById('admin-toggle-preseason').checked = isPreseasonLockedEffective();
       document.getElementById('admin-toggle-hide').checked = state.config.hideOpenPredictions;
       document.getElementById('admin-toggle-bonus').checked = state.config.applyBonus;
       document.getElementById('admin-pin-input').value = state.config.adminPin;
@@ -2350,7 +2521,7 @@
           const target = state.config.participants.find(x => x.id === pid);
           if (!target || !val) { renderAdminPanel(); return; }
           target[field] = val;
-          const ok = await saveConfigToCloud();
+          const ok = await saveConfigToCloud(true);
           if (ok) showToast(`Actualizado (${target.name}).`);
         });
       });
@@ -2359,7 +2530,7 @@
       mBody.innerHTML = MATCHES.map(m => {
         const status = getMatchStatus(m.id);
         const real = state.matchesData.realScores[m.id];
-        const isClosed = Boolean(state.matchesData.closedMatches[m.id]);
+        const isClosed = status === 'closed';
 
         const badge = status === 'finished'
           ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">Finalizada</span>'
@@ -2396,7 +2567,8 @@
       mBody.querySelectorAll('.btn-row-toggle-close').forEach(btn => {
         btn.addEventListener('click', async () => {
           const mid = Number(btn.dataset.mid);
-          state.matchesData.closedMatches[mid] = !state.matchesData.closedMatches[mid];
+          const currentlyClosed = getMatchStatus(mid) === 'closed';
+          state.matchesData.closedMatches[mid] = !currentlyClosed;
           const ok = await saveMatchesToCloud();
           if (ok) showToast(`Jornada ${mid} ${state.matchesData.closedMatches[mid] ? 'cerrada' : 'abierta'}.`);
         });
@@ -2410,7 +2582,12 @@
           if (pv === '' || rv === '') {
             delete state.matchesData.realScores[mid];
           } else {
-            state.matchesData.realScores[mid] = { pumas: parseInt(pv, 10), rival: parseInt(rv, 10) };
+            const gp = Number(pv), gr = Number(rv);
+            if (!isValidScorePair(gp, gr)) {
+              showToast('Marcador oficial inválido (enteros entre 0 y 20).', 'error');
+              return;
+            }
+            state.matchesData.realScores[mid] = { pumas: gp, rival: gr };
             state.matchesData.closedMatches[mid] = true;
           }
           const ok = await saveMatchesToCloud();
@@ -2431,7 +2608,7 @@
     }
 
     // ==========================================
-    // 7. MODAL DE SESIÓN Y EVENTOS GLOBALES
+    // 7. MODALES Y EVENTOS GLOBALES
     // ==========================================
     let selectedModalRole = 'player';
 
@@ -2467,22 +2644,48 @@
       });
     }
 
-    function openConcaForm(editMatch = null) {
-      const box = document.getElementById('conca-form-box');
-      const title = document.getElementById('conca-form-title');
+    function formatKickoffForInput(isoStr) {
+      if (!isoStr) return '';
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return '';
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function openConcaMatchModal(editMatch = null) {
+      const modal = document.getElementById('conca-match-modal');
+      document.getElementById('conca-modal-title').textContent = editMatch ? 'Editar Partido Concachampions' : 'Agregar Partido Concachampions';
       document.getElementById('conca-edit-id').value = editMatch ? editMatch.id : '';
-      document.getElementById('conca-new-round').value = editMatch ? editMatch.round : '';
-      document.getElementById('conca-new-rival').value = editMatch ? editMatch.rival : '';
-      document.getElementById('conca-new-date').value = editMatch ? editMatch.date : '';
-      document.getElementById('conca-new-time').value = editMatch ? editMatch.time : '';
-      document.getElementById('conca-new-stadium').value = editMatch ? (editMatch.stadium || '') : '';
-      document.getElementById('conca-new-cond').value = editMatch ? (editMatch.condition || 'Local') : 'Local';
-      title.textContent = editMatch ? `Editando: ${editMatch.round}` : 'Nuevo Partido de Concachampions';
-      box.classList.remove('hidden');
+      document.getElementById('conca-inp-round').value = editMatch ? editMatch.round : '';
+      document.getElementById('conca-inp-rival').value = editMatch ? editMatch.rival : '';
+      document.getElementById('conca-inp-date').value = editMatch ? editMatch.date : '';
+      document.getElementById('conca-inp-time').value = editMatch ? editMatch.time : '';
+      document.getElementById('conca-inp-cond').value = editMatch ? (editMatch.condition || 'Local') : 'Local';
+      document.getElementById('conca-inp-stadium').value = editMatch ? editMatch.stadium : 'E.O.U.';
+      document.getElementById('conca-inp-kickoff').value = editMatch ? formatKickoffForInput(editMatch.kickoff) : '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConcaMatchModal() {
+      const modal = document.getElementById('conca-match-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     function initEvents() {
-      // Cerrar banner de error
+      // Refrescar pantalla diferida cuando el usuario sale de un input
+      document.addEventListener('focusout', () => {
+        if (pendingRender) {
+          setTimeout(() => {
+            if (pendingRender && !isUserTypingInMain()) {
+              pendingRender = false;
+              renderAll();
+            }
+          }, 120);
+        }
+      });
+
       document.getElementById('btn-close-cloud-error').addEventListener('click', hideCloudErrorBanner);
 
       // Pestañas principales
@@ -2493,7 +2696,7 @@
         });
       });
 
-      // Filtro de Tabla General (Liga MX / Concachampions / Combinada)
+      // Filtro Tabla General
       document.querySelectorAll('.dash-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.dashboardFilter = btn.dataset.filter;
@@ -2501,20 +2704,10 @@
         });
       });
 
-      // Toggle Bono +6 desde Dashboard
-      document.getElementById('dashboard-toggle-bonus').addEventListener('change', async (e) => {
-        state.config.applyBonus = e.target.checked;
-        if (state.session.role === 'admin') {
-          await saveConfigToCloud();
-        } else {
-          renderDashboard();
-        }
-      });
-
-      // Triggers del modal de sesión
+      // Triggers de login
       document.getElementById('btn-open-auth').addEventListener('click', () => openAuthModal('player'));
-      document.getElementById('btn-preseason-login').addEventListener('click', () => openAuthModal('player'));
       document.getElementById('btn-banner-login').addEventListener('click', () => openAuthModal('player'));
+      document.getElementById('btn-preseason-login').addEventListener('click', () => openAuthModal('player'));
       document.getElementById('btn-conca-banner-login').addEventListener('click', () => openAuthModal('player'));
       document.getElementById('btn-open-admin-login').addEventListener('click', () => openAuthModal('admin'));
       document.getElementById('auth-modal-close').addEventListener('click', closeAuthModal);
@@ -2529,6 +2722,7 @@
       // Login Visitante
       document.getElementById('btn-login-guest').addEventListener('click', () => {
         state.session = { role: 'guest', playerId: null };
+        saveSessionToStorage();
         closeAuthModal();
         renderAll();
         showToast('Modo Visitante activado.', 'info');
@@ -2540,13 +2734,13 @@
         const pin = document.getElementById('login-player-pin').value.trim();
         const err = document.getElementById('login-player-error');
         const player = state.config.participants.find(x => x.id === pid);
-
         if (!player || player.pin !== pin) {
           err.textContent = 'PIN incorrecto. Verifica tu PIN de 4 dígitos.';
           err.classList.remove('hidden');
           return;
         }
         state.session = { role: 'player', playerId: player.id };
+        saveSessionToStorage();
         closeAuthModal();
         renderAll();
         showToast(`¡Bienvenido, ${player.name}!`);
@@ -2562,57 +2756,74 @@
           return;
         }
         state.session = { role: 'admin', playerId: null };
+        saveSessionToStorage();
         closeAuthModal();
         renderAll();
         showToast('Sesión de Administrador iniciada.');
       });
 
-      // Copiar tabla para WhatsApp según el filtro activo
+      // Tecla Enter en campos de PIN
+      document.getElementById('login-player-pin').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); document.getElementById('btn-login-player').click(); }
+      });
+      document.getElementById('login-admin-pin').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); document.getElementById('btn-login-admin').click(); }
+      });
+
+      // Copiar Tabla a WhatsApp
       document.getElementById('btn-copy-whatsapp').addEventListener('click', () => {
         let text = '';
         if (state.dashboardFilter === 'liga') {
-          const a = computeAnalytics();
-          text = `🐾 *QUINIELA PUMAS — CLAUSURA 2027* 🐾\n📊 Jornadas: ${a.playedCount}/17 | Pumas: ${a.pumasRealPts} pts\n\n`;
+          const a = computeLigaAnalytics();
+          text = `🐾 *QUINIELA PUMAS CLAUSURA 2027* 🐾\n📊 Jornadas: ${a.playedCount}/17 | Pumas: ${a.pumasRealPts} pts\n\n`;
           a.rows.forEach((r, idx) => {
             const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}.`;
             text += `${medal} *${r.participant.name}* — *${r.totalPts} pts* (🎯${r.exactCount} | ✅${r.outcomeCount}${r.bonusPts > 0 ? ' | +6 Bono' : ''})\n`;
           });
         } else if (state.dashboardFilter === 'conca') {
-          const ca = computeConcaAnalytics();
-          text = `🌎 *QUINIELA PUMAS — CONCACHAMPIONS 2027* 🌎\n📊 Partidos: ${ca.playedCount}/${ca.totalMatches}\n\n`;
-          ca.rows.forEach((r, idx) => {
+          const c = computeConcaAnalytics();
+          text = `🌎 *QUINIELA PUMAS — CONCACHAMPIONS 2027* 🐾\n📊 Partidos: ${c.playedCount}/${c.totalMatches}\n\n`;
+          c.rows.forEach((r, idx) => {
             const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}.`;
             text += `${medal} *${r.participant.name}* — *${r.totalPts} pts* (🎯${r.exactCount} | ✅${r.outcomeCount})\n`;
           });
         } else {
           const comb = computeCombinedAnalytics();
-          text = `🏆 *QUINIELA PUMAS 2027 — TABLA COMBINADA* 🏆\n(Liga MX + Concachampions)\n\n`;
+          text = `🏆 *QUINIELA PUMAS 2027 — TABLA COMBINADA* 🐾\n🇲🇽 Liga MX + 🌎 Concachampions\n\n`;
           comb.rows.forEach((r, idx) => {
             const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}.`;
-            text += `${medal} *${r.participant.name}* — *${r.totalPts} pts* (🇲🇽${r.ligaPts} + 🌎${r.concaPts})\n`;
+            text += `${medal} *${r.participant.name}* — *${r.totalPts} pts* (Liga: ${r.ligaPts} | Conca: ${r.concaPts})\n`;
           });
         }
         copyTextToClipboard(text, 'Tabla copiada para WhatsApp.');
       });
 
-      // Pretemporada: selector admin y bloqueo rápido
-      document.getElementById('preseason-admin-player-select').addEventListener('change', (e) => {
+      // Pretemporada: controles Admin
+      document.getElementById('preseason-admin-player').addEventListener('change', (e) => {
         state.adminPreseasonPlayerId = e.target.value;
         renderPretemporada();
       });
-
-      document.getElementById('btn-preseason-admin-lock').addEventListener('click', async () => {
-        state.config.preseasonLocked = !state.config.preseasonLocked;
+      document.getElementById('btn-preseason-toggle-lock').addEventListener('click', async () => {
+        const currentlyLocked = isPreseasonLockedEffective();
+        if (currentlyLocked) {
+          state.config.preseasonLocked = false;
+          state.config.preseasonForceOpen = true;
+        } else {
+          state.config.preseasonLocked = true;
+          state.config.preseasonForceOpen = false;
+        }
         const ok = await saveConfigToCloud();
-        if (ok) showToast(state.config.preseasonLocked ? 'Pretemporada bloqueada 🔒' : 'Pretemporada abierta 🔓');
+        if (ok) showToast(isPreseasonLockedEffective() ? 'Pretemporada bloqueada 🔒' : 'Pretemporada abierta 🔓');
       });
 
-      // Jornadas Liga MX: controles Admin en cabecera
+      // Jornadas Liga MX: controles Admin
       document.getElementById('btn-admin-save-real').addEventListener('click', async () => {
         const pv = document.getElementById('admin-real-pumas').value;
         const rv = document.getElementById('admin-real-rival').value;
         if (pv === '' || rv === '') { showToast('Ingresa ambos marcadores.', 'error'); return; }
-        state.matchesData.realScores[state.selectedMatchId] = { pumas: parseInt(pv, 10), rival: parseInt(rv, 10) };
+        const gp = Number(pv), gr = Number(rv);
+        if (!isValidScorePair(gp, gr)) { showToast('Marcador inválido (enteros entre 0 y 20).', 'error'); return; }
+        state.matchesData.realScores[state.selectedMatchId] = { pumas: gp, rival: gr };
         state.matchesData.closedMatches[state.selectedMatchId] = true;
         const ok = await saveMatchesToCloud();
         if (ok) showToast(`Marcador oficial de J${state.selectedMatchId} guardado.`);
@@ -2626,85 +2837,78 @@
 
       document.getElementById('btn-admin-toggle-close').addEventListener('click', async () => {
         const mid = state.selectedMatchId;
-        state.matchesData.closedMatches[mid] = !state.matchesData.closedMatches[mid];
+        const currentlyClosed = getMatchStatus(mid) === 'closed';
+        state.matchesData.closedMatches[mid] = !currentlyClosed;
         const ok = await saveMatchesToCloud();
         if (ok) showToast(`Jornada ${mid} ${state.matchesData.closedMatches[mid] ? 'cerrada' : 'abierta'}.`);
       });
 
-      // ---- Concachampions: Controles Admin (100% en la nube sin tocar GitHub) ----
-      document.getElementById('btn-conca-toggle-add').addEventListener('click', () => {
-        openConcaForm(null);
+      // Concachampions: Agregar / Editar / Eliminar partidos
+      document.getElementById('btn-conca-add-manual').addEventListener('click', () => openConcaMatchModal(null));
+      document.getElementById('conca-modal-close').addEventListener('click', closeConcaMatchModal);
+      document.getElementById('conca-modal-cancel').addEventListener('click', closeConcaMatchModal);
+
+      document.getElementById('btn-conca-add-octavos').addEventListener('click', async () => {
+        const exists = state.conca.matches.some(m => m.round.toLowerCase().includes('octavos'));
+        if (exists) { showToast('Ya agregaste la serie de Octavos.', 'info'); return; }
+        const id1 = `c_${Date.now()}_1`;
+        const id2 = `c_${Date.now()}_2`;
+        state.conca.matches.push(
+          { id: id1, round: 'Octavos · Ida',    date: 'Mar 10 Mar', time: '20:00 H', kickoff: '2027-03-10T20:00:00-06:00', condition: 'Local',  stadium: 'E.O.U.',       rival: 'Toluca' },
+          { id: id2, round: 'Octavos · Vuelta', date: 'Mar 17 Mar', time: '20:00 H', kickoff: '2027-03-17T20:00:00-06:00', condition: 'Visita', stadium: 'Nemesio Diez', rival: 'Toluca' }
+        );
+        state.selectedConcaMatchId = id1;
+        const ok = await saveConcaPartialToCloud({ matches: state.conca.matches }, 'Octavos Concachampions');
+        if (ok) showToast('Serie de Octavos vs Toluca agregada.');
       });
 
-      document.getElementById('btn-conca-cancel-form').addEventListener('click', () => {
-        document.getElementById('conca-form-box').classList.add('hidden');
+      document.getElementById('btn-conca-edit-match').addEventListener('click', () => {
+        const m = state.conca.matches.find(x => x.id === state.selectedConcaMatchId);
+        if (m) openConcaMatchModal(m);
       });
 
-      // Botón rápido: Agregar Octavos de Final (Ida y Vuelta vs Toluca) con un clic
-      document.getElementById('btn-conca-quick-octavos').addEventListener('click', async () => {
-        const ts = Date.now();
-        const ida = { id: `c_${ts}_1`, round: 'Octavos · Ida', date: 'Mar 11 Mar', time: 'Por definir', condition: 'Local', stadium: 'E.O.U.', rival: 'Toluca' };
-        const vuelta = { id: `c_${ts}_2`, round: 'Octavos · Vuelta', date: 'Mar 18 Mar', time: 'Por definir', condition: 'Visita', stadium: 'Nemesio Diez', rival: 'Toluca' };
-        state.conca.matches.push(ida, vuelta);
-        state.selectedConcaMatchId = ida.id;
-        const ok = await saveConcaToCloud();
-        if (ok) showToast('¡Octavos vs Toluca (Ida y Vuelta) agregados! Puedes editar fecha/hora con ✏️.');
-      });
-
-      // Guardar partido nuevo o editado de Concachampions
-      document.getElementById('btn-conca-save-form').addEventListener('click', async () => {
+      document.getElementById('conca-modal-save').addEventListener('click', async () => {
         const editId = document.getElementById('conca-edit-id').value;
-        const round = document.getElementById('conca-new-round').value.trim();
-        const rival = document.getElementById('conca-new-rival').value.trim();
-        const date = document.getElementById('conca-new-date').value.trim() || 'Por definir';
-        const time = document.getElementById('conca-new-time').value.trim() || 'Por definir';
-        const cond = document.getElementById('conca-new-cond').value;
-        const stadium = document.getElementById('conca-new-stadium').value.trim() || (cond === 'Local' ? 'E.O.U.' : 'Visitante');
+        const round = document.getElementById('conca-inp-round').value.trim();
+        const rival = document.getElementById('conca-inp-rival').value.trim();
+        const date = document.getElementById('conca-inp-date').value.trim() || 'Por definir';
+        const time = document.getElementById('conca-inp-time').value.trim() || 'Por definir';
+        const condition = document.getElementById('conca-inp-cond').value;
+        const stadium = document.getElementById('conca-inp-stadium').value.trim() || 'Por definir';
+        const kickoffRaw = document.getElementById('conca-inp-kickoff').value;
+        const kickoff = kickoffRaw ? new Date(kickoffRaw).toISOString() : '';
 
-        if (!round || !rival) {
-          showToast('Escribe al menos la Ronda y el Rival.', 'error');
-          return;
-        }
+        if (!round || !rival) { showToast('Completa la ronda y el rival.', 'error'); return; }
 
         if (editId) {
-          const idx = state.conca.matches.findIndex(m => m.id === editId);
-          if (idx !== -1) {
-            state.conca.matches[idx] = { ...state.conca.matches[idx], round, rival, date, time, condition: cond, stadium };
+          const target = state.conca.matches.find(m => m.id === editId);
+          if (target) {
+            Object.assign(target, { round, rival, date, time, condition, stadium });
+            if (kickoff) target.kickoff = kickoff;
+            else delete target.kickoff;
           }
         } else {
-          const newId = 'c_' + Date.now();
-          state.conca.matches.push({ id: newId, round, rival, date, time, condition: cond, stadium });
+          const newId = `c_${Date.now()}`;
+          const newMatch = { id: newId, round, rival, date, time, condition, stadium };
+          if (kickoff) newMatch.kickoff = kickoff;
+          state.conca.matches.push(newMatch);
           state.selectedConcaMatchId = newId;
         }
-
-        document.getElementById('conca-form-box').classList.add('hidden');
-        const ok = await saveConcaToCloud();
-        if (ok) showToast(editId ? 'Partido actualizado en la nube.' : 'Nuevo partido agregado en la nube.');
+        closeConcaMatchModal();
+        const ok = await saveConcaPartialToCloud({ matches: state.conca.matches }, 'partido Concachampions');
+        if (ok) showToast(editId ? 'Partido actualizado.' : 'Nuevo partido agregado.');
       });
 
-      // Editar partido seleccionado de Concachampions
-      document.getElementById('btn-conca-edit-current').addEventListener('click', () => {
-        const match = state.conca.matches.find(m => m.id === state.selectedConcaMatchId);
-        if (match) openConcaForm(match);
-      });
-
-      // Eliminar partido seleccionado de Concachampions
-      document.getElementById('btn-conca-delete-current').addEventListener('click', () => {
-        if (state.conca.matches.length <= 1) {
-          showToast('Debe quedar al menos 1 partido en Concachampions.', 'error');
-          return;
-        }
-        const match = state.conca.matches.find(m => m.id === state.selectedConcaMatchId);
-        if (!match) return;
+      document.getElementById('btn-conca-delete-match').addEventListener('click', () => {
+        if (state.conca.matches.length <= 1) { showToast('Debe quedar al menos 1 partido.', 'error'); return; }
+        const m = state.conca.matches.find(x => x.id === state.selectedConcaMatchId);
         showConfirmModal(
-          `Eliminar ${match.round}`,
-          `¿Seguro que deseas eliminar "${match.round} vs ${match.rival}" y sus pronósticos asociados?`,
+          'Eliminar partido de Concachampions',
+          `¿Seguro que quieres eliminar "${m.round} vs ${m.rival}"?`,
           async () => {
-            state.conca.matches = state.conca.matches.filter(m => m.id !== match.id);
-            delete state.conca.realScores[match.id];
-            delete state.conca.closedMatches[match.id];
+            state.conca.matches = state.conca.matches.filter(x => x.id !== m.id);
             state.selectedConcaMatchId = state.conca.matches[0].id;
-            const ok = await saveConcaToCloud();
+            const ok = await saveConcaPartialToCloud({ matches: state.conca.matches }, 'eliminar partido');
             if (ok) showToast('Partido eliminado.', 'info');
           }
         );
@@ -2715,36 +2919,54 @@
         const pv = document.getElementById('conca-admin-real-pumas').value;
         const rv = document.getElementById('conca-admin-real-rival').value;
         if (pv === '' || rv === '') { showToast('Ingresa ambos marcadores.', 'error'); return; }
-        state.conca.realScores[state.selectedConcaMatchId] = { pumas: parseInt(pv, 10), rival: parseInt(rv, 10) };
-        state.conca.closedMatches[state.selectedConcaMatchId] = true;
-        const ok = await saveConcaToCloud();
+        const gp = Number(pv), gr = Number(rv);
+        if (!isValidScorePair(gp, gr)) { showToast('Marcador inválido (enteros entre 0 y 20).', 'error'); return; }
+        const mid = state.selectedConcaMatchId;
+        state.conca.realScores[mid] = { pumas: gp, rival: gr };
+        state.conca.closedMatches[mid] = true;
+        const ok = await saveConcaPartialToCloud({
+          realScores: { [mid]: { pumas: gp, rival: gr } },
+          closedMatches: { [mid]: true }
+        }, 'marcador Concachampions');
         if (ok) showToast('Marcador oficial de Concachampions guardado.');
       });
 
       document.getElementById('btn-conca-clear-real').addEventListener('click', async () => {
-        delete state.conca.realScores[state.selectedConcaMatchId];
-        const ok = await saveConcaToCloud();
+        const mid = state.selectedConcaMatchId;
+        delete state.conca.realScores[mid];
+        const ok = await saveConcaPartialToCloud({
+          realScores: { [mid]: deleteField() }
+        }, 'marcador Concachampions');
         if (ok) showToast('Marcador oficial borrado.', 'info');
       });
 
       document.getElementById('btn-conca-toggle-close').addEventListener('click', async () => {
         const mid = state.selectedConcaMatchId;
-        state.conca.closedMatches[mid] = !state.conca.closedMatches[mid];
-        const ok = await saveConcaToCloud();
-        if (ok) showToast(state.conca.closedMatches[mid] ? 'Partido cerrado 🔒' : 'Partido abierto 🔓');
+        const nextClosed = getConcaMatchStatus(mid) !== 'closed';
+        state.conca.closedMatches[mid] = nextClosed;
+        const ok = await saveConcaPartialToCloud({
+          closedMatches: { [mid]: nextClosed }
+        }, 'cierre Concachampions');
+        if (ok) showToast(nextClosed ? 'Partido cerrado 🔒' : 'Partido abierto 🔓');
       });
 
-      // ---- Panel Admin Global ----
-      document.getElementById('admin-toggle-lock-preseason').addEventListener('change', async (e) => {
-        state.config.preseasonLocked = e.target.checked;
+      // Panel Admin toggles & acciones
+      document.getElementById('admin-toggle-preseason').addEventListener('change', async (e) => {
+        if (e.target.checked) {
+          state.config.preseasonLocked = true;
+          state.config.preseasonForceOpen = false;
+        } else {
+          state.config.preseasonLocked = false;
+          state.config.preseasonForceOpen = true;
+        }
         const ok = await saveConfigToCloud();
-        if (ok) showToast(state.config.preseasonLocked ? 'Pretemporada bloqueada 🔒' : 'Pretemporada abierta 🔓');
+        if (ok) showToast(e.target.checked ? 'Pretemporada bloqueada 🔒' : 'Pretemporada abierta 🔓');
       });
 
       document.getElementById('admin-toggle-hide').addEventListener('change', async (e) => {
         state.config.hideOpenPredictions = e.target.checked;
         const ok = await saveConfigToCloud();
-        if (ok) showToast('Sistema Anti-Copia actualizado.');
+        if (ok) showToast('Configuración Anti-Copia actualizada.');
       });
 
       document.getElementById('admin-toggle-bonus').addEventListener('change', async (e) => {
@@ -2762,54 +2984,40 @@
       });
 
       document.getElementById('btn-copy-pins').addEventListener('click', () => {
-        let text = `🔐 *ACCESOS QUINIELA PUMAS CLAUSURA 2027*\n\n`;
-        state.config.participants.forEach(p => {
-          text += `• *${p.name}*: PIN ${p.pin}\n`;
-        });
-        copyTextToClipboard(text, 'Lista de PINs copiada para WhatsApp.');
+        let text = `🔐 *ACCESOS QUINIELA PUMAS CLAUSURA 2027*\n🌐 https://ebecerraqn.github.io/quiniela-pumas-2027/\n\n`;
+        state.config.participants.forEach(p => { text += `• *${p.name}*: PIN \`${p.pin}\`\n`; });
+        copyTextToClipboard(text, 'Accesos copiados para WhatsApp.');
       });
 
       document.getElementById('btn-admin-export').addEventListener('click', () => {
-        const payload = JSON.stringify({ config: state.config, matchesData: state.matchesData, predictions: state.predictions, conca: state.conca }, null, 2);
-        const blob = new Blob([payload], { type: 'application/json' });
+        const backup = {
+          exportedAt: new Date().toISOString(),
+          config: state.config,
+          preseasonPicks: state.preseasonPicks,
+          matchesData: state.matchesData,
+          predictions: state.predictions,
+          conca: state.conca
+        };
+        const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'respaldo_quiniela_pumas_2027.json';
+        a.download = `respaldo_quiniela_pumas_2027.json`;
         a.click();
         URL.revokeObjectURL(url);
         showToast('Respaldo JSON descargado.');
       });
 
-      document.getElementById('btn-admin-demo').addEventListener('click', async () => {
-        const demoOutcomes = ['V', 'E', 'V', 'V', 'E', 'D', 'V', 'V', 'E', 'D', 'V', 'E', 'V', 'V', 'D', 'E', 'D'];
-        state.config.participants.forEach((p, idx) => {
-          if (getPreseasonCompletedCount(p.preds) === 0) {
-            p.preds = demoOutcomes.map((o, i) => (i + idx) % 5 === 0 ? 'E' : o);
-          }
-        });
-        state.matchesData.realScores[1] = { pumas: 2, rival: 1 };
-        state.matchesData.realScores[2] = { pumas: 1, rival: 1 };
-        state.matchesData.realScores[3] = { pumas: 2, rival: 0 };
-        state.matchesData.closedMatches[1] = true;
-        state.matchesData.closedMatches[2] = true;
-        state.matchesData.closedMatches[3] = true;
-
-        await saveConfigToCloud();
-        await saveMatchesToCloud();
-        showToast('Datos de prueba cargados (J1–J3).');
-      });
-
       document.getElementById('btn-admin-reset').addEventListener('click', () => {
         showConfirmModal(
           'Reiniciar resultados y pronósticos',
-          'Se borrarán todos los marcadores oficiales, cierres y pronósticos de Liga MX (los nombres, PINs y pretemporada se conservan).',
+          'Se borrarán los marcadores oficiales y pronósticos exactos de Liga MX. Los nombres, PINs y tu Pretemporada se mantendrán intactos.',
           async () => {
             state.matchesData = { realScores: {}, closedMatches: {} };
             state.predictions = {};
             await saveMatchesToCloud();
             if (db && cloudReady) {
-              try { await setDoc(getPredictionsDocRef(), {}); } catch (e) { console.error(e); }
+              await setDoc(getPredictionsDocRef(), {});
             }
             showToast('Resultados y pronósticos reiniciados.', 'info');
           }
@@ -2817,11 +3025,14 @@
       });
     }
 
-    // Bootstrap inmediato: la interfaz responde desde el primer instante
+    // Bootstrap inmediato
     window.addEventListener('DOMContentLoaded', () => {
+      restoreSessionFromStorage();
       initEvents();
       renderAll();
       initFirebase();
+      // Revisión automática cada minuto para cierres por hora de inicio
+      setInterval(() => scheduleRender(), 60000);
     });
   </script>
 </body>
